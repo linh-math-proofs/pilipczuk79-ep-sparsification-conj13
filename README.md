@@ -1,5 +1,7 @@
 # Existential-Positive Sparsification of Partially Reflexive Monadically Dependent Graph Classes
 
+[![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/pilipczuk79-ep-sparsification-conj13/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/pilipczuk79-ep-sparsification-conj13/actions/workflows/palomar-preflight.yml)
+
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
 **Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.25321055](https://doi.org/10.5281/zenodo.25321055)  
 **Source Problem:** [arXiv:2601.15890](https://arxiv.org/abs/2601.15890)  
@@ -40,7 +42,7 @@ The formal statement is fixed in [`Challenge.lean`](Challenge.lean) (265 lines, 
 | `MS2601Conj16.bipartite_ramsey` | Lemma 2.1 (Multi-Dimensional Bipartite Ramsey) |
 | `MS2601Conj16.gravier_dichotomy` | Lemma 2.2 (Quantitative Bipartite Fiber Dichotomy) |
 | `MS2601Conj16.Params.thetaSet` | Equality-free 2-level positive CNF definable set θ(G; z) |
-| `MS2601Conj16.RealK` | k-realizability predicate Real_k(X) |
+| `MS2601Conj16.Params.RealK` | k-realizability predicate Real_k(X) |
 | `MS2601Conj16.Params.SFamily` | k-realizable θ-definable family S^(k)(G) |
 | `MS2601Conj16.Params.family_lemma` | Lemma 3.4 (Single-Threshold Family Lemma) |
 | `MS2601Conj16.no_coding` | Lemma 4.1 (Elementary Finite No-Coding) |
@@ -50,9 +52,9 @@ The formal statement is fixed in [`Challenge.lean`](Challenge.lean) (265 lines, 
 | `MS2601Conj16.hostClassRefl_epTransduces` | Theorem 1.1 (1) => (4) (4-sort height-colored Hasse ∃^+-sparsifier) |
 | `MS2601Conj16.main_target` | Corollary 1.2 (1) => (2) (Mählmann-Siebertz Conjecture 1.6) |
 
-**Scope:** Proves MS2601Conj16.answer = true and MS2601Conj16.main_target (Conjecture 1.6 of Mählmann and Siebertz, arXiv:2601.15890v1; Corollary 1.2 (1) => (2)): every semi-ladder-free, monadically dependent class of finite reflexive undirected graphs is an ∃^+-transduction of a nowhere dense class of finite reflexive undirected graphs. Internally establishes the general partially reflexive forward direction Theorem 1.1 (1) => (4) for arbitrary forbidden parameters (t_0, c_0) >= (1, 1) via exists_nowhereDense_hostClassRefl and hostClassRefl_epTransduces, together with finite hypergraph Ramsey, Lemma 2.1, Lemma 2.2, Section 3 (Lemmas 3.1-3.4 and Corollaries 3.3 and 3.5), Lemma 4.1 (No-Coding), Definition 4.2, and Theorem 4.3. Independently verified using only standard Lean axioms (propext, Quot.sound, Classical.choice).
+**Scope:** Proves MS2601Conj16.answer = true and MS2601Conj16.main_target (Conjecture 1.6 of Mählmann and Siebertz, arXiv:2601.15890v1; Corollary 1.2 (1) => (2)): every semi-ladder-free, monadically dependent class of finite reflexive undirected graphs is an ∃^+-transduction of a nowhere dense class of finite reflexive undirected graphs. Internally establishes the general partially reflexive forward direction Theorem 1.1 (1) => (4) for arbitrary forbidden parameters (t_0, c_0) >= (1, 1) via exists_nowhereDense_hostClassRefl and hostClassRefl_epTransduces, together with finite hypergraph Ramsey, Lemma 2.1, Lemma 2.2, Section 3 (Lemmas 3.1, 3.2, and 3.4, and Corollaries 3.3 and 3.5), Lemma 4.1 (No-Coding), Definition 4.2, and Theorem 4.3. Independently verified using only standard Lean axioms (propext, Quot.sound, Classical.choice).
 
-**Mechanization boundary:** Lean verifies MS2601Conj16.answer = true and MS2601Conj16.main_target (Conjecture 1.6 of Mählmann and Siebertz) together with the general partially reflexive forward sparsification Theorem 1.1 (1) => (4) (exists_nowhereDense_hostClassRefl and hostClassRefl_epTransduces) using only standard Lean axioms (propext, Quot.sound, Classical.choice). The simultaneous irreflexive-host instantiation Theorem 1.1 (1) => (3), the elementary MNEP refutation (Theorem 5.1 and Lemma 5.2), the converse implications (5) => (1) and (2) => (1), and Corollaries 1.3-1.4 are established in prose in the Research Note.
+**Mechanization boundary:** Lean verifies MS2601Conj16.answer = true and MS2601Conj16.main_target (Conjecture 1.6 of Mählmann and Siebertz) together with the general partially reflexive forward sparsification Theorem 1.1 (1) => (4) (exists_nowhereDense_hostClassRefl and hostClassRefl_epTransduces) using only standard Lean axioms (propext, Quot.sound, Classical.choice). The simultaneous irreflexive-host instantiation Theorem 1.1 (1) => (3), the elementary MNEP refutation (Theorem 5.1), the converse implications (5) => (1) and (2) => (1), and Corollary 1.3 are established in prose in the Research Note.
 
 See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module map, and full trust-base audit.
 
@@ -63,6 +65,7 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 | Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Quot.sound`, `Classical.choice`). |
 | Static anti-cheating scan | PASS (`files=12 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
 | Frozen specification digests | `Challenge.lean` `886b552e77d21322…`, `Defs.lean` `0dfd0b7c33888ad6…` (full SHA-256 in [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md)). |
+| GitHub Actions preflight | [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar Mechanical Preflight on `main`. |
 
 ## How to verify
 
@@ -83,7 +86,7 @@ lake comparator --paranoid   # independent kernel & spec-equivalence check (Linu
 
 | path | what |
 |---|---|
-| [`OVERVIEW.pdf`](OVERVIEW.pdf) | Short standalone Overview of the result, obstruction, and proof mechanism |
+| [`OVERVIEW.pdf`](OVERVIEW.pdf) / [`OVERVIEW.tex`](OVERVIEW.tex) | Short standalone Overview of the result, obstruction, and proof mechanism |
 | [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf) / [`RESEARCH_NOTE.tex`](RESEARCH_NOTE.tex) | Complete self-contained Research Note (PDF and LaTeX source) |
 | [`Challenge.lean`](Challenge.lean) | **Trusted specification** (standalone problem definitions, sanity anchors, and target theorem) |
 | [`Defs.lean`](Defs.lean) | Shared definitions imported by proof modules (matching the definitions in `Challenge.lean`) |

@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[
+  hidelinks,
+  pdftitle={Overview: Existential-Positive Sparsification of Partially Reflexive Monadically Dependent Graph Classes},
+  pdfauthor={Linh V. H. Le}
+]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\newcommand{\ep}{\exists^+}
+
+\begin{document}
+
+\begin{center}
+  {\large\bfseries Existential-Positive Sparsification of Partially Reflexive Monadically Dependent Graph Classes}\\[3pt]
+  {\small Research Note Overview \quad$\cdot$\quad Linh V. H. Le}
+\end{center}
+
+\vspace{1pt}
+\hrule
+\vspace{4pt}
+
+\textbf{Result.}
+For any class $\mathcal{C}$ of finite partially reflexive graphs, five conditions coincide: (1)~$\mathcal{C}$ is monadically dependent and excludes some half-graph, co-matching, and induced irreflexive clique; (2)~no $\ep$-formula has the monadic non-equality-property (MNEP) on $\mathcal{C}$; and (3)--(5)~$\mathcal{C}$ is an $\ep$-transduction of a nowhere dense class of simple, reflexive, or partially reflexive graphs. Specializing to reflexive graphs resolves M\"ahlmann and Siebertz's \emph{Existential Positive Sparsification Conjecture} (\texttt{arXiv:2601.15890}, Conjecture~1.6) affirmatively, with one fixed equality-free, negation-free, non-copying $\ep$-interpretation $(\nu,\eta)$ recovering $\mathcal{C}$ identically from a nowhere dense simple host class $\mathcal{H}_{\mathrm{simp}}$ and its reflexive closure $\mathcal{H}_{\mathrm{simp}}^{\mathrm{refl}}$. Consequently, M\"ahlmann--Siebertz Theorem~1.8 strengthens to include irreflexive-clique-freeness, and every co-matching-free monadically stable simple class is structurally nowhere dense, reducing the Sparsification Conjecture (\texttt{arXiv:2501.04166}, Conjecture~3) to FO-transducibility from such classes.
+
+\textbf{Prior Barrier.}
+Previously, $\ep$-sparsification was known only for width-bounded subclasses (shrub-depth, linear clique-width, clique-width, twin-width, merge-width) via sparsified subgraphs, whereas general nowhere dense classes lack width decompositions and standard model-theoretic routes rely on infinite models, compactness, or indiscernible dichotomies.
+
+\textbf{Key Mechanism: Single-Threshold CNF Poset and 4-Sort Host.}
+Given forbidden sizes $(t_0,c_0)$, we fix an equality-free $2$-level positive CNF $\theta(y;\bar{z})=\bigwedge_{r=1}^{Q_0}\bigvee_{i=1}^{L-1}E(z_{r,i},y)$ of bounded width and clause count and a \emph{single} realizability threshold $k^*$. Letting $\mathcal{S}(G)$ be the poset of $k^*$-realizable $\theta$-definable subsets (height $\le d$), we attach copies $P_S,P_{\mathrm{top}}$ of $\mathcal{S}(G)$ and degree-$1$ loop pendants $P_{\mathrm{loop}}$ to $P_0=V(G)$ via six edge types: $E_{\mathrm{res}}^{\mathrm{offdiag}}$, loop pendants, $J_{\max}$, $P_{\mathrm{top}}\!-\!P_S$ links, $I_{\min}$, and Hasse covers $H_{\mathrm{cov}}$.
+
+\vspace{1pt}
+\begin{center}
+\begin{tikzpicture}[
+  >=Stealth,
+  scale=0.86, transform shape,
+  box/.style={draw, rounded corners=3pt, minimum height=0.66cm, text width=3.25cm, align=center, font=\footnotesize, fill=gray!6},
+  arr/.style={->, thick}
+]
+  \node[box] (in) at (0,0) {\textbf{Input Class $\mathcal{C}$}\\$(H_{t_0},\overline{M}_{t_0},K_{c_0}^{\mathrm{irrefl}})$-free,\\monadically dependent};
+  \node[box] (poset) at (4.4,0) {\textbf{Single-Threshold $\mathcal{S}(G)$}\\$2$-level positive CNF $\theta$,\\height $\le d$, Family Lemma};
+  \node[box] (host) at (8.8,0) {\textbf{4-Sort Host $H_{\mathrm{simp}}(G)$}\\$(P_0,P_{\mathrm{loop}},P_S,P_{\mathrm{top}})$,\\uniformly $K_{R,R}$-free};
+  \node[box] (nd) at (13.2,0) {\textbf{Nowhere Dense $\mathcal{H}_{\mathrm{simp}}$}\\Finite no-coding +\\bounded-length subdivision};
+
+  \node[box, text width=4.8cm, fill=gray!12] (rec) at (3.6,-2.1) {\textbf{Dual $\ep$-Recovery $(\nu,\eta)$}\\Height colors $C_1,\dots,C_d$ orient $H_{\mathrm{cov}}$ downward; disjoint guards ignore self-loops};
+
+  \node[box, text width=2.55cm, fill=gray!6] (arbnd) at (8.75,-2.1) {\textbf{Any Nowhere Dense $\mathcal{D}$}\\arbitrary host};
+  \node[box, text width=4.35cm, fill=gray!12] (conv) at (13.05,-2.1) {\textbf{Independent Converse}\\$4$-tuple Ramsey + top-padding:\\refutes $\ep$-MNEP on $\mathsf{T}(\mathcal{D})$};
+
+  \draw[arr] (in) -- (poset);
+  \draw[arr] (poset) -- (host);
+  \draw[arr] (host) -- (nd);
+  \draw[arr] (host.south) -- ++(0,-0.26) -| ([xshift=1.2cm]rec.north);
+  \draw[arr] (rec.west) -| node[pos=0.45, below=1pt, font=\scriptsize] {recovers $\mathcal{C}$} (in.south);
+
+  \draw[dashed, gray!70] (6.8,-1.25) -- (6.8,-2.95);
+  \draw[arr] (arbnd.east) -- node[above, font=\scriptsize] {$\ep$} (conv.west);
+\end{tikzpicture}
+\end{center}
+\vspace{0pt}
+
+Three purely finite ingredients close the construction: (i)~one downward-induction Family Lemma unifies all four biclique bounds on $(I_{\min},H_{\mathrm{cov}},E_{\mathrm{res}},J_{\max})$ and $(2T-1)$-colors $E_{\mathrm{res}}^{\mathrm{offdiag}}$; (ii)~a two-pass bipartite matching and no-coding bound rules out depth-$r$ clique minors in $\mathcal{H}_{\mathrm{simp}}$ by FO-transducing every simple graph via a bounded-length subdivision; and (iii)~partitioning $P_S$ by chain height $C_1,\dots,C_d$ directs Hasse covers downward while disjoint color guards prevent self-loops from firing on either $H_{\mathrm{simp}}(G)$ or $(H_{\mathrm{simp}}(G))^{\mathrm{refl}}$. Independently, for any nowhere dense class $\mathcal{D}$, $4$-tuple Ramsey with top-padding on conjunctive homomorphism patterns refutes $\ep$-MNEP on every $\ep$-transduction of $\mathcal{D}$ without normal-form machinery.
+
+\textbf{Trust Boundary and Verification Scope.}
+Forward sparsification and the MNEP refutation use only finite hypergraph Ramsey's theorem; closing the remaining two arrows cites only Adler--Adler~(2014) and M\"ahlmann--Siebertz (\texttt{arXiv:2601.15890}, Corollary~7.3). An independent standard-axiom Lean formalization (\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}) verifies Conjecture~1.6 and the general partially reflexive forward direction on the reflexive host; the simple-host recovery, MNEP refutation, converse arrows, and simple-graph corollaries are proved in prose in the Research Note.
+
+\end{document}
