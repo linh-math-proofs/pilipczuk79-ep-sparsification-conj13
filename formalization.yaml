@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Existential-Positive Sparsification of Partially Reflexive Monadically Dependent Graph Classes"
+  description: "We resolve affirmatively the Existential Positive Sparsification Conjecture of Mählmann and Siebertz (arXiv:2601.15890, Conjecture 1.6) and establish a five-way characterization for all classes of finite partially reflexive undirected graphs: a class C is semi-ladder-free, irreflexive-clique-free, and monadically dependent if and only if no existential-positive (∃^+) formula has the monadic non-equality-property on C, if and only if C is an ∃^+-transduction of a nowhere dense class of irreflexive (simple), reflexive, or partially reflexive graphs. In the forward direction, a single fixed non-copying, symmetric, equality-free, negation-free ∃^+-interpretation recovers C identically from a nowhere dense class of simple graphs and from its reflexive closure. As corollaries, we strengthen Mählmann and Siebertz's preservation theorem (Theorem 1.8) to include irreflexive-clique-freeness, and show that every co-matching-free monadically stable class of simple graphs is structurally nowhere dense, reducing the general Sparsification Conjecture (Ossona de Mendez, STACS 2021; Pilipczuk, arXiv:2501.04166, Conjecture 3) to first-order transducibility from co-matching-free monadically stable classes. Both forward sparsification and the converse refutation of the monadic non-equality-property are purely finite and self-contained, relying solely on finite hypergraph Ramsey's theorem, an equality-free 2-level positive CNF poset at a single realizability threshold, and a fixed 4-sort height-colored host graph."
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["math.CO", "math.LO", "cs.LO"]
+  msc2020: ["05C75", "03C13", "05C55", "05C83"]
+
+sources:
+  - title: "Existential-Positive Sparsification of Partially Reflexive Monadically Dependent Graph Classes"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/pilipczuk79-ep-sparsification-conj13"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/pilipczuk79-ep-sparsification-conj13/blob/main/RESEARCH_NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository root."
+    license: "Apache-2.0"
+  - title: "Existential Positive Transductions of Sparse Graphs"
+    authors:
+      - "Nikolas Mählmann"
+      - "Sebastian Siebertz"
+    id: "arxiv:2601.15890"
+    type: "paper"
+    location: "https://arxiv.org/abs/2601.15890"
+    relationship: "background"
+    note: "In arXiv:2601.15890v1, Conjecture 1.6 (conjecture:positive-general) conjectures that every semi-ladder-free, monadically dependent class of finite reflexive undirected graphs is an existential-positive transduction of a nowhere dense class of reflexive graphs; Theorem 1.8 proves the converse preservation of semi-ladder-freeness and monadic dependence, Theorem 1.12 characterizes the partially reflexive setting via MNEP, and Corollary 7.3 characterizes monadic dependence on semi-ladder-free classes via ∃^+-transducibility of all reflexive graphs. We settle Conjecture 1.6 affirmatively in full generality, extend it to a five-way characterization for partially reflexive classes with simultaneous simple and reflexive nowhere dense hosts, strengthen Theorem 1.8 with irreflexive-clique-freeness, and deduce co-matching-free sparsification for Conjecture 3 of Pilipczuk (arXiv:2501.04166)."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: "Proves MS2601Conj16.answer = true and MS2601Conj16.main_target (Conjecture 1.6 of Mählmann and Siebertz, arXiv:2601.15890v1; Corollary 1.2 (1) => (2)): every semi-ladder-free, monadically dependent class of finite reflexive undirected graphs is an ∃^+-transduction of a nowhere dense class of finite reflexive undirected graphs. Internally establishes the general partially reflexive forward direction Theorem 1.1 (1) => (4) for arbitrary forbidden parameters (t_0, c_0) >= (1, 1) via exists_nowhereDense_hostClassRefl and hostClassRefl_epTransduces, together with finite hypergraph Ramsey, Lemma 2.1, Lemma 2.2, Section 3 (Lemmas 3.1-3.4 and Corollaries 3.3 and 3.5), Lemma 4.1 (No-Coding), Definition 4.2, and Theorem 4.3. Independently verified using only standard Lean axioms (propext, Quot.sound, Classical.choice)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon"
+        - "Claude Opus 5.5"
+        - "Gemini 4 Carbon"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "AI-assisted proof search and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "The language models Gemini 4 Neon, Claude Opus 5.5, and Gemini 4 Carbon assisted with proof discovery, simplification, Lean formalization, and manuscript drafting. All Lean files were independently verified with standard axioms only (zero custom axioms), and finite edge cases and structural obstructions were cross-checked by standalone exact Python scripts."
+
+fidelity:
+  divergences: "1. The exported theorem MS2601Conj16.main_target states the reflexive-class conjecture (Corollary 1.2 (1) => (2)), while the internal theorems exists_nowhereDense_hostClassRefl and hostClassRefl_epTransduces prove the general partially reflexive forward implication Theorem 1.1 (1) => (4) on the reflexive host class; although hostSimp and its uniform biclique-freeness are formalized, the exported EPTransduces theorem is stated on hostClassRefl rather than simultaneously on the irreflexive host class (Theorem 1.1 (1) => (3)). 2. The elementary MNEP refutation (Theorem 5.1), Lemma 5.2, the converse arrows (5) => (1) and (2) => (1) of Theorem 1.1, Corollary 1.3, and Corollary 1.4 are proved in prose in the Research Note and are not formalized in Lean. 3. In Theorem 4.3 Step 1, HostGraph.lean uses 12 directed edge-block colors rather than 8 undirected blocks, yielding an equivalent Ramsey bound hostBicliqueBound with the same conclusion. 4. GraphTransduction in Defs.lean does not encode symmetry of the edge formula in its type signature, whereas the constructed ∃^+-interpretation in HostGraph.lean is explicitly symmetric, equality-free, and negation-free."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Audited against the source problem statement and checked by Comparator."
+
+alignment:
+  namespace: "MS2601Conj16"
+  statements:
+    - source: "Existential-Positive Sparsification of Partially Reflexive Monadically Dependent Graph Classes"
+      lean: "MS2601Conj16.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Mechanically checked in Lean 4 via Comparator."
+
+acknowledgements: "Built on Lean 4 and Mathlib."

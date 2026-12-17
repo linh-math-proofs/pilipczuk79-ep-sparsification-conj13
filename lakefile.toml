@@ -1,0 +1,61 @@
+name = "proof_ws"
+version = "0.1.0"
+defaultTargets = ["Defs", "CNFPoset", "FOBuilder", "HostFO", "HostGraph", "NoCoding", "NowhereDense", "PathGrid", "Ramsey", "Subdivision", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Defs"
+roots = ["Defs"]
+
+[[lean_lib]]
+name = "CNFPoset"
+roots = ["CNFPoset"]
+
+[[lean_lib]]
+name = "FOBuilder"
+roots = ["FOBuilder"]
+
+[[lean_lib]]
+name = "HostFO"
+roots = ["HostFO"]
+
+[[lean_lib]]
+name = "HostGraph"
+roots = ["HostGraph"]
+
+[[lean_lib]]
+name = "NoCoding"
+roots = ["NoCoding"]
+
+[[lean_lib]]
+name = "NowhereDense"
+roots = ["NowhereDense"]
+
+[[lean_lib]]
+name = "PathGrid"
+roots = ["PathGrid"]
+
+[[lean_lib]]
+name = "Ramsey"
+roots = ["Ramsey"]
+
+[[lean_lib]]
+name = "Subdivision"
+roots = ["Subdivision"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
