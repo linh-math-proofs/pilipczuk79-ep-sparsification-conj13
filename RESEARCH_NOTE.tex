@@ -1,17 +1,25 @@
-\documentclass[reqno]{amsart}
+\documentclass[11pt,reqno]{amsart}
 
-\usepackage[utf8]{inputenc}
+\usepackage[margin=1.25in,heightrounded]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{microtype}
-\allowdisplaybreaks[2]
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor}
+\usepackage[shortlabels]{enumitem}
+\setlist[enumerate,1]{label=\textup{(\alph*)},ref=\textup{(\alph*)}}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
 \usepackage[
-  hidelinks,
-  pdftitle={Existential-Positive Sparsification of Partially Reflexive Monadically Dependent Graph Classes},
-  pdfauthor={Linh V. H. Le}
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  citecolor=green!40!black,
+  urlcolor=blue!45!black,
+  bookmarksnumbered=true,
+  pdfusetitle
 ]{hyperref}
+
+\allowdisplaybreaks[2]
+\clubpenalty=10000
+\widowpenalty=10000
+\numberwithin{equation}{section}
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -53,23 +61,28 @@
 \author{Linh V. H. Le}
 \address{Unaffiliated, USA}
 \email{vhlinhle@gmail.com}
+\date{\today}
+\subjclass[2020]{Primary 05C75, 03C13; Secondary 05C55, 05C83}
+\keywords{Existential-positive transductions, nowhere dense graph classes, monadic dependence, monadic stability, semi-ladder-free graphs, sparsification conjecture, partially reflexive graphs, hypergraph Ramsey theorem}
 
 \begin{document}
 
 \begin{abstract}
-We settle affirmatively the Existential Positive Sparsification Conjecture of M\"ahlmann and Siebertz (\texttt{arXiv:2601.15890}, Conjecture~1.6) and establish a five-way characterization for all classes of finite partially reflexive undirected graphs: a class $\cC$ is semi-ladder-free, irreflexive-clique-free, and monadically dependent if and only if no existential-positive ($\ep$) formula has the monadic non-equality-property on $\cC$, if and only if $\cC$ is an $\ep$-transduction of a nowhere dense class of irreflexive (simple), reflexive, or partially reflexive graphs. In the forward direction, a single fixed non-copying, symmetric, equality-free, negation-free $\ep$-interpretation recovers $\cC$ identically from a nowhere dense class of simple graphs and from its reflexive closure. As corollaries, we strengthen M\"ahlmann and Siebertz's preservation theorem (Theorem~1.8) to include irreflexive-clique-freeness, and show that every co-matching-free monadically stable class of simple graphs is structurally nowhere dense, reducing the general Sparsification Conjecture to first-order transducibility from co-matching-free monadically stable classes. Both forward sparsification and the converse refutation of the monadic non-equality-property are purely finite and self-contained, relying solely on finite hypergraph Ramsey's theorem, an equality-free $2$-level positive CNF poset at a single realizability threshold, and a fixed $4$-sort height-colored host graph.
+We settle affirmatively the Existential Positive Sparsification Conjecture of M\"ahlmann and Siebertz (\href{https://arxiv.org/abs/2601.15890}{\texttt{arXiv:2601.15890}}, Conjecture~1.6) and establish a five-way characterization for finite partially reflexive graph classes: a class $\cC$ is semi-ladder-free, irreflexive-clique-free, and monadically dependent if and only if no existential-positive ($\ep$) formula has the monadic non-equality-property on $\cC$, if and only if $\cC$ is an $\ep$-transduction of a nowhere dense class of simple, reflexive, or partially reflexive graphs. A single fixed non-copying, symmetric, equality-free, negation-free $\ep$-interpretation recovers $\cC$ identically from a nowhere dense simple host class and its reflexive closure. Consequently, we strengthen M\"ahlmann and Siebertz's preservation theorem to include irreflexive-clique-freeness, and show that every co-matching-free monadically stable simple graph class is structurally nowhere dense, reducing the Sparsification Conjecture to first-order transducibility from such classes. Both forward sparsification and the converse refutation use only finite hypergraph Ramsey's theorem, a single-threshold $2$-level positive CNF poset, and a $4$-sort height-colored host graph.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction and Main Results}\label{sec:intro}
 
-First-order (FO) transductions organize graph classes into a logical hierarchy whose sparse core consists of the \emph{nowhere dense} classes of Ne\v{s}et\v{r}il and Ossona de Mendez~\cite{NOdM12} and whose dense boundary is \emph{monadic dependence}. Within monadic dependence, the half-graph-free fragment coincides with \emph{monadic stability}~\cite{BS85,NOdMPRS21}, and the \emph{Sparsification Conjecture}~\cite{OdM21,Pil25} predicts that every monadically stable class of graphs is \emph{structurally nowhere dense}, i.e., an FO-transduction of a nowhere dense class. Refining this landscape, M\"ahlmann and Siebertz~\cite{MS26} studied the \emph{semi-ladder-free} (half-graph-free and co-matching-free~\cite{FPST19}) fragment of monadic dependence through the lens of \emph{existential-positive} ($\ep$) transductions. They proposed the \emph{Existential Positive Sparsification Conjecture}~\cite[Conjecture~1.6]{MS26}, asserting that every semi-ladder-free, monadically dependent class of finite reflexive graphs is an $\ep$-transduction of a nowhere dense class of reflexive graphs. They proved the converse preservation of semi-ladder-freeness and monadic dependence~\cite[Theorem~1.8]{MS26}, characterized the semi-ladder-free fragment via the monadic non-equality-property~\cite[Theorems~1.11--1.12]{MS26}, and confirmed the conjecture in all special cases where general sparsification was known~\cite[Theorem~1.10]{MS26} (bounded shrub-depth, linear clique-width, clique-width, twin-width, and merge-width), where sparsified preimages can be realized as subgraphs via width decompositions.
+First-order (FO) transductions organize graph classes into a logical hierarchy whose sparse core consists of the \emph{nowhere dense} classes of Ne\v{s}et\v{r}il and Ossona de Mendez~\cite{NOdM12} and whose dense boundary is \emph{monadic dependence}. Within monadic dependence, the half-graph-free fragment coincides with \emph{monadic stability}~\cite{BS85,NOdMPRS21}, and the \emph{Sparsification Conjecture} of Ossona de Mendez~\cite{OdM21} and Pilipczuk~\cite{Pil25} predicts that every monadically stable class of graphs is \emph{structurally nowhere dense}, that is, an FO-transduction of a nowhere dense class.
+
+Refining this landscape, M\"ahlmann and Siebertz~\cite{MS26} studied the \emph{semi-ladder-free} (half-graph-free and co-matching-free~\cite{FPST19}) fragment of monadic dependence through the lens of \emph{existential-positive} ($\ep$) transductions. They proposed the \emph{Existential Positive Sparsification Conjecture}~\cite[Conjecture~1.6]{MS26}, asserting that every semi-ladder-free, monadically dependent class of finite reflexive graphs is an $\ep$-transduction of a nowhere dense class of reflexive graphs. They proved the converse preservation of semi-ladder-freeness and monadic dependence~\cite[Theorem~1.8]{MS26}, characterized the semi-ladder-free fragment via the monadic non-equality-property~\cite[Theorems~1.11--1.12]{MS26}, and confirmed the conjecture in all special cases where general sparsification was known~\cite[Theorem~1.10]{MS26} (bounded shrub-depth, linear clique-width, clique-width, twin-width, and merge-width), where sparsified preimages can be realized as subgraphs via width decompositions.
 
 In the general nowhere dense regime, subgraph decompositions are unavailable and standard model-theoretic routes invoke infinite models, compactness, or indiscernible dichotomies. We overcome this barrier using only two finite Ramsey tools (\S\ref{sec:ramsey}). For any $(H_{t_0},\overline{M}_{t_0},K_{c_0}^{\mathrm{irrefl}})$-free monadically dependent class $\cC$, we first build an equality-free $2$-level positive CNF $\theta(y;\bar{z})$ whose $k^*$-realizable subsets at a \emph{single} finite threshold $k^*$ form a bounded-height poset $\cS(G)$, and prove one downward-induction Family Lemma unifying all four biclique bounds on its Hasse relations (\S\ref{sec:poset}). We then assemble a fixed $4$-sort auxiliary simple host graph $H_{\mathrm{simp}}(G)$ and prove directly that $\cH_{\mathrm{simp}}:=\{H_{\mathrm{simp}}(G):G\in\cC\}$ is nowhere dense via an elementary finite no-coding lemma and a bounded-length subdivision pullback (\S\ref{sec:host}). Finally, we give an independent finite Ramsey refutation of the monadic non-equality-property on $\ep$-transductions of arbitrary nowhere dense classes via conjunctive homomorphism patterns and $4$-tuple Ramsey with top-padding, and close the five-way equivalence cycle by height-coloring $H_{\mathrm{simp}}(G)$ so a single equality-free, negation-free $\ep$-interpretation recovers $\cC$ identically from both $\cH_{\mathrm{simp}}$ and its reflexive closure (\S\ref{sec:converse}).
 
 \subsection*{Conventions and notation}
-All graphs are finite. For standard terminology on $\Sigma$-expansions $\Gamma_\Sigma(G)$, simple interpretations $\sI=(\nu,\eta)$, non-copying FO- and $\ep$-transductions $\sT=\sI\circ\Gamma_\Sigma$, monadic dependence and stability, the monadic non-equality-property (MNEP), semi-induced half-graphs $H_t$ and co-matchings $\overline{M}_t$ (and semi-ladder-freeness), and depth-$r$ shallow minors, we follow~\cite[\S\S1--2]{MS26} and~\cite{NOdM12}. We pin only our local conventions.
+All graphs are finite. For standard terminology on $\Sigma$-expansions $\Gamma_\Sigma(G)$, simple interpretations $\sI=(\nu,\eta)$, non-copying FO- and $\ep$-transductions $\sT=\sI\circ\Gamma_\Sigma$, monadic dependence and stability, the monadic non-equality-property (MNEP), semi-induced half-graphs $H_t$ and co-matchings $\overline{M}_t$ (and semi-ladder-freeness), and depth-$r$ shallow minors, we follow M\"ahlmann and Siebertz~\cite[\S\S1--2]{MS26} and Ne\v{s}et\v{r}il and Ossona de Mendez~\cite{NOdM12}. We pin only our local conventions.
 
 A \emph{partially reflexive undirected graph} (simply a \emph{graph}) is a pair $G=(V(G),E_G)$ with finite vertex set $V(G)$ and symmetric relation $E_G\subseteq V(G)^2$. We write $N_G(u):=\{w\in V(G):E_G(u,w)\}$, $[m]:=\{1,\dots,m\}$ (with $0\notin[m]$), and $[a,b]:=\{a,\dots,b\}$, and denote the reflexive closure and underlying simple (irreflexive) graph of $G$ by
 \begin{align*}
@@ -82,7 +95,7 @@ An $\ep$-formula is \emph{equality-free} if it omits equality atoms $u=v$. A cla
 
 \begin{theorem}[5-Way Characterization of $\ep$-Sparsification]\label{thm:main}
 For every class $\cC$ of finite partially reflexive undirected graphs, the following five statements are equivalent:
-\begin{enumerate}
+\begin{enumerate}[label=\textup{(\arabic*)},ref=\textup{(\arabic*)}]
   \item $\cC$ is semi-ladder-free, irreflexive-clique-free, and monadically dependent.
   \item No $\ep$-formula has the monadic non-equality-property on $\cC$.
   \item $\cC$ is an $\ep$-transduction of a nowhere dense class of irreflexive (simple) undirected graphs via a non-copying, symmetric $\ep$-interpretation using neither equality nor negation.
@@ -94,9 +107,9 @@ Moreover, when \textup{(1)}--\textup{(5)} hold, there exist a single nowhere den
 
 M\"ahlmann and Siebertz~\cite[Theorem~1.12]{MS26} previously established the equivalence $(1)\Leftrightarrow(2)$ in Theorem~\ref{thm:main} via subflip-flatness and a positive normal form; our proof derives $(5)\Rightarrow(2)$ directly by finite Ramsey theory and closes the full cycle via $(1)\Rightarrow(3),(4)$. In particular, direction $(5)\Rightarrow(1)$ strengthens M\"ahlmann and Siebertz's preservation theorem~\cite[Theorem~1.8]{MS26} by adding irreflexive-clique-freeness for arbitrary partially reflexive classes. Specializing to reflexive classes ($c_0=1$) and passing to reflexive closures of simple graphs yields two immediate corollaries.
 
-\begin{corollary}[Existential Positive Sparsification Conjecture; {\cite[Conjecture~1.6]{MS26}}]\label{cor:ep-conj}
+\begin{corollary}[Existential Positive Sparsification Conjecture; M\"ahlmann--Siebertz~{\cite[Conjecture~1.6]{MS26}}]\label{cor:ep-conj}
 For every class $\cC$ of finite reflexive undirected graphs, the following are equivalent:
-\begin{enumerate}
+\begin{enumerate}[label=\textup{(\arabic*)},ref=\textup{(\arabic*)}]
   \item $\cC$ is semi-ladder-free and monadically dependent;
   \item $\cC$ is an $\ep$-transduction of a nowhere dense class of reflexive graphs;
   \item $\cC$ is an $\ep$-transduction of a nowhere dense class of irreflexive (simple) graphs;
@@ -104,12 +117,12 @@ For every class $\cC$ of finite reflexive undirected graphs, the following are e
 \end{enumerate}
 \end{corollary}
 
-\begin{corollary}[Co-Matching-Free Sparsification and {\cite[Conjecture~3]{Pil25}}]\label{cor:cf-sc}
+\begin{corollary}[Co-Matching-Free Sparsification and Pilipczuk~{\cite[Conjecture~3]{Pil25}}]\label{cor:cf-sc}
 Every co-matching-free monadically stable class $\cC_{\mathrm{simp}}$ of finite simple undirected graphs is structurally nowhere dense (via a non-copying FO-transduction). Consequently, the Sparsification Conjecture~\cite{OdM21,Pil25} holds if and only if every monadically stable class of simple graphs is FO-transducible from a co-matching-free monadically stable class of simple graphs.
 \end{corollary}
 
 \begin{remark}[Elementary self-containedness and formal verification]\label{rem:scope}
-Forward sparsification ($(1)\Rightarrow(3),(4)$ and Corollary~\ref{cor:cf-sc}) and the converse MNEP refutation ($(5)\Rightarrow(2)$, Theorem~\ref{thm:mnep-refute}) use \emph{only} finite hypergraph Ramsey's theorem~\cite{Ram30}. Direction $(5)\Rightarrow(1)$ invokes Adler and Adler~\cite{AA14} (nowhere dense simple classes are monadically dependent), and $(2)\Rightarrow(1)$ invokes M\"ahlmann and Siebertz~\cite[Corollary~7.3]{MS26} in one line solely for monadic dependence. The companion computer-checked Lean formalization verifies Conjecture~1.6 of~\cite{MS26} (Corollary~\ref{cor:ep-conj}, $(1)\Rightarrow(2)$) together with the general partially reflexive forward direction $(1)\Rightarrow(4)$ on the reflexive host class using only standard axioms; the simultaneous irreflexive-host instantiation $(1)\Rightarrow(3)$, the elementary MNEP refutation (Theorem~\ref{thm:mnep-refute}), the converse implications of Theorem~\ref{thm:main}, and Corollary~\ref{cor:cf-sc} are established in prose below.
+Forward sparsification ($(1)\Rightarrow(3),(4)$ and Corollary~\ref{cor:cf-sc}) and the converse MNEP refutation ($(5)\Rightarrow(2)$, Theorem~\ref{thm:mnep-refute}) use \emph{only} finite hypergraph Ramsey's theorem~\cite{Ram30}. Direction $(5)\Rightarrow(1)$ invokes Adler and Adler~\cite{AA14} (nowhere dense simple classes are monadically dependent), and $(2)\Rightarrow(1)$ invokes M\"ahlmann and Siebertz~\cite[Corollary~7.3]{MS26} in one line solely for monadic dependence. The companion computer-checked Lean formalization verifies Conjecture~1.6 of M\"ahlmann and Siebertz~\cite{MS26} (Corollary~\ref{cor:ep-conj}, $(1)\Rightarrow(2)$) together with the general partially reflexive forward direction $(1)\Rightarrow(4)$ on the reflexive host class using only standard axioms; the simultaneous irreflexive-host instantiation $(1)\Rightarrow(3)$, the elementary MNEP refutation (Theorem~\ref{thm:mnep-refute}), the converse implications of Theorem~\ref{thm:main}, and Corollary~\ref{cor:cf-sc} are established in prose below.
 \end{remark}
 
 \section{Finite Ramsey Preliminaries}\label{sec:ramsey}
@@ -117,7 +130,11 @@ Forward sparsification ($(1)\Rightarrow(3),(4)$ and Corollary~\ref{cor:cf-sc}) a
 For integers $r,C,M\ge 1$, let $R^{(r)}_C(M)$ denote the least integer $N$ such that every $C$-coloring of $\binom{[N]}{r}$ admits a monochromatic $M$-subset~\cite{Ram30}, writing $R_C(M):=R^{(2)}_C(M)$. For a linear order $(I,<)$ and $\bar{a}=(a_1,\dots,a_\ell)\in I^\ell$, let $\otp(\bar{a})$ denote its order type, represented by the unique surjection $\pi:[\ell]\to[p]$ ($1\le p\le\ell$) satisfying $a_s=u_{\pi(s)}$ where $u_1<\dots<u_p$ are the distinct entries of $\bar{a}$.
 
 \begin{lemma}[Multi-Dimensional Bipartite Ramsey]\label{lem:bip-ramsey}
-For integers $c,\ell,m\ge 1$, define $R_{\mathrm{bip}}(m;c,\ell):=R^{(2\ell)}_{c^{\ell^{2\ell}}}(2m+2\ell)$ and set $N:=R_{\mathrm{bip}}(m;c,\ell)$. For any linear orders $(I,<)$ and $(J,<)$ of size $N$ and any $f:I^\ell\times J^\ell\to[c]$, there exist subsets $I'\subseteq I$ and $J'\subseteq J$ of size $m$ on which $f(\bar{a},\bar{b})$ depends solely on $(\otp(\bar{a}),\otp(\bar{b}))$.
+For integers $c,\ell,m\ge 1$, set
+\[
+  N := R_{\mathrm{bip}}(m;c,\ell) := R^{(2\ell)}_{c^{\ell^{2\ell}}}(2m+2\ell).
+\]
+For any linear orders $(I,<)$ and $(J,<)$ of size $N$ and any $f:I^\ell\times J^\ell\to[c]$, there exist subsets $I'\subseteq I$ and $J'\subseteq J$ of size $m$ on which $f(\bar{a},\bar{b})$ depends solely on $(\otp(\bar{a}),\otp(\bar{b}))$.
 \end{lemma}
 
 \begin{proof}
@@ -130,7 +147,7 @@ Extract a $\chi$-monochromatic subset $H=\{h_1<\dots<h_{2m+2\ell}\}\subseteq[N]$
 
 We next record a quantitative self-contained version of the bipartite distinct-fiber dichotomy of Ding, Oporowski, Oxley, and Vertigan~\cite{DOOV96}.
 
-\begin{lemma}[Quantitative Bipartite Fiber Dichotomy; cf.\ {\cite{DOOV96}}]\label{lem:fiber-dichotomy}
+\begin{lemma}[Quantitative Bipartite Fiber Dichotomy; {\cite{DOOV96}}]\label{lem:fiber-dichotomy}
 For $N\ge 1$, set $T:=R_4(N+1)$. Whenever $R\subseteq A\times B$ satisfies $|A|\ge 2^T$ and has pairwise distinct fibers $N_R(a):=\{b\in B:R(a,b)\}$ ($a\in A$), there exist $a_1,\dots,a_N\in A$, $b_1,\dots,b_N\in B$, and ${\sim}\in\{=,\neq,\le,>\}$ such that $R(a_i,b_j)$ holds if and only if $i\sim j$ for all $i,j\in[N]$.
 \end{lemma}
 
@@ -141,16 +158,16 @@ Set $A_0:=A$. For $r=1,\dots,T$: since $|A_{r-1}|\ge 2^{T-r+1}\ge 2$, choose $b_
 \section{The Equality-Free CNF Poset and Single-Threshold Biclique Bounds}\label{sec:poset}
 
 Fix forbidden sizes $t_0,c_0\ge 1$. To work freely with arbitrary vertex sequences without tracking vertex collisions, we first lift the disjoint semi-induced prohibitions using the obstruction thresholds
-\[
+\begin{equation}\label{eq:obstruction-thresholds}
   L := 3t_0 - 1, \qquad
   M_{\mathrm{neq}} := 2t_0 + c_0 - 2, \qquad
   N_0 := R_2\bigl(\max(L+1,\,M_{\mathrm{neq}})\bigr),
-\]
+\end{equation}
 which satisfy $L\ge 2$, $M_{\mathrm{neq}}\ge 1$, and $N_0\ge\max(M_{\mathrm{neq}},6)$ for all $t_0,c_0\ge 1$.
 
 \begin{lemma}[Arbitrary-Tuple Obstruction Bounds]\label{lem:tuple-bounds}
 In every $(H_{t_0},\overline{M}_{t_0},K_{c_0}^{\mathrm{irrefl}})$-free graph $G$:
-\begin{enumerate}
+\begin{enumerate}[label=\textup{(\arabic*)},ref=\textup{(\arabic*)}]
   \item no $a_1,\dots,a_L,b_1,\dots,b_L\in V(G)$ satisfy $E_G(a_i,b_j)$ if and only if $i\le j$ on $[L]$;
   \item no $u_1,\dots,u_{M_{\mathrm{neq}}},v_1,\dots,v_{M_{\mathrm{neq}}}\in V(G)$ satisfy $E_G(u_i,v_j)$ if and only if $i\neq j$ on $[M_{\mathrm{neq}}]$;
   \item no $u_1,\dots,u_{N_0},v_1,\dots,v_{N_0}\in V(G)$ satisfy $\neg E_G(u_i,v_i)$ for all $i\in[N_0]$ and $E_G(u_j,v_i)$ for all $1\le i<j\le N_0$.
@@ -164,7 +181,7 @@ For (2), suppose $E_G(u_i,v_j)$ holds if and only if $i\neq j$ on $[M_{\mathrm{n
 
 Direct an arc $i\to j$ on $J$ whenever $u_i=v_j$. Every vertex in $J$ has out-degree and in-degree at most $1$, and there is no directed $2$-path $i\to j\to k$ with $i\neq k$: if $u_i=v_j$ and $u_j=v_k$, then $E_G(u_i,v_k)$ holds (as $i\neq k$), so $E_G(v_j,u_j)$ holds by symmetry, contradicting $\neg E_G(u_j,v_j)$. Every underlying connected component on $J$ therefore has at most $2$ vertices and is $2$-colorable, yielding an independent set $I\subseteq J$ of size $\lceil(2t_0-1)/2\rceil=t_0$ semi-inducing $\overline{M}_{t_0}$, a contradiction.
 
-For (3), set $m:=\max(L+1,M_{\mathrm{neq}})$ and $2$-color each pair $\{i<j\}\in\binom{[N_0]}{2}$ by $\ind[E_G(u_i,v_j)]$. A $1$-monochromatic sequence $i_1<\dots<i_m$ satisfies $E_G(u_{i_r},v_{i_s})$ if and only if $r\neq s$, contradicting~(2); a $0$-monochromatic sequence $i_1<\dots<i_m$ satisfies $E_G(v_{i_p},u_{i_{q+1}})$ if and only if $p\le q$ on $[L]$, contradicting~(1).
+For (3), set $m:=\max(L+1,M_{\mathrm{neq}})$ as in~\eqref{eq:obstruction-thresholds} and $2$-color each pair $\{i<j\}\in\binom{[N_0]}{2}$ by $\ind[E_G(u_i,v_j)]$. A $1$-monochromatic sequence $i_1<\dots<i_m$ satisfies $E_G(u_{i_r},v_{i_s})$ if and only if $r\neq s$, contradicting~(2); a $0$-monochromatic sequence $i_1<\dots<i_m$ satisfies $E_G(v_{i_p},u_{i_{q+1}})$ if and only if $p\le q$ on $[L]$, contradicting~(1).
 \end{proof}
 
 Even though $H_{t_0}$-freeness already bounds VC-dimension strictly below $L$, a semi-ladder-free graph can still be dense with unbounded degree and large bicliques, so $G$ itself is far from sparse, width-based subgraph sparsification is unavailable in general, and single neighborhoods cannot isolate its edges. Instead, we factor edges through a poset of locally realizable common cores definable by finite intersections of bounded unions of neighborhoods: $H_{t_0}$-freeness caps each greedy disjunctive clause at width $L-1$ and Ramsey's theorem caps the clause count at $Q_0-1<Q_0$ (while Lemma~\ref{lem:theta-props}(2) absorbs the full vertex set $V(G)$ so no equality atoms are needed), and $k$-realizability filters to sets locally indistinguishable on every subset of size at most $k$ from at least $k$ actual vertex neighborhoods, supplying matching and rarity in Lemma~\ref{lem:family} as well as edge pullbacks in Corollary~\ref{cor:matching} and Lemma~\ref{lem:no-coding}.
@@ -175,18 +192,18 @@ Accordingly, define the CNF clause count $Q_0$, parameter arity $K$, induction p
   L_\theta &:= R_{Q_0}\bigl(R_{L-1}(2L)\bigr), & d &:= L_\theta - 1,
 \end{align*}
 noting that $Q_0\ge R_1(3)-1=2$, $K\ge 2$, $M_{\max}\ge 1$, $L_\theta\ge 2L\ge 4$, and $d\ge 3$. For $\bar{z}=(z_{r,i})_{r\in[Q_0],\,i\in[L-1]}\in V(G)^K$ and $k\ge 1$, set
-\begin{align*}
-  \theta(y;\bar{z}) &:\equiv \bigwedge_{r=1}^{Q_0}\bigvee_{i=1}^{L-1} E_G(z_{r,i},y), \\
-  \sigma_k(\bar{z}) &:\equiv \exists y\,\theta(y;\bar{z}) \;\wedge\; \forall y_1\dots\forall y_k\,\exists^{\ge k} a\in V(G)\,\bigwedge_{s=1}^k\bigl(E_G(a,y_s)\leftrightarrow\theta(y_s;\bar{z})\bigr), \\
-  \bar{z}\sim_\theta\bar{z}' &:\equiv \forall y\,\bigl(\theta(y;\bar{z})\leftrightarrow\theta(y;\bar{z}')\bigr).
-\end{align*}
-For $X\subseteq V(G)$, we write $\Real_k(X)$ when $X\neq\emptyset$ and for every $Y\subseteq V(G)$ with $1\le |Y|\le k$ at least $k$ vertices $a\in V(G)$ satisfy $N_G(a)\cap Y = X\cap Y$. Thus $G\models\sigma_k(\bar{z})$ holds if and only if $\Real_k(\theta(G;\bar{z}))$ holds, and $\Real_k(X)$ implies $\Real_{k'}(X)$ for every $k'\le k$. Set $\cS^{(k)}(G):=\{\theta(G;\bar{z}):\bar{z}\in V(G)^K,\,G\models\sigma_k(\bar{z})\}$.
+\begin{align}
+  \theta(y;\bar{z}) &:\equiv \bigwedge_{r=1}^{Q_0}\bigvee_{i=1}^{L-1} E_G(z_{r,i},y), \label{eq:theta-def}\\
+  \sigma_k(\bar{z}) &:\equiv \exists y\,\theta(y;\bar{z}) \;\wedge\; \forall y_1\dots\forall y_k\,\exists^{\ge k} a\in V(G)\,\bigwedge_{s=1}^k\bigl(E_G(a,y_s)\leftrightarrow\theta(y_s;\bar{z})\bigr), \label{eq:sigma-def}\\
+  \bar{z}\sim_\theta\bar{z}' &:\equiv \forall y\,\bigl(\theta(y;\bar{z})\leftrightarrow\theta(y;\bar{z}')\bigr). \nonumber
+\end{align}
+For $X\subseteq V(G)$, we write $\Real_k(X)$ when $X\neq\emptyset$ and for every $Y\subseteq V(G)$ with $1\le |Y|\le k$ at least $k$ vertices $a\in V(G)$ satisfy $N_G(a)\cap Y = X\cap Y$. Thus $G\models\sigma_k(\bar{z})$ in~\eqref{eq:sigma-def} holds if and only if $\Real_k(\theta(G;\bar{z}))$ holds for $\theta$ in~\eqref{eq:theta-def}, and $\Real_k(X)$ implies $\Real_{k'}(X)$ for every $k'\le k$. Set $\cS^{(k)}(G):=\{\theta(G;\bar{z}):\bar{z}\in V(G)^K,\,G\models\sigma_k(\bar{z})\}$.
 
 The next lemma bounds the chain height of $\theta$-definable sets and shows that $\Real_k(V(G))$ forces $V(G)$ itself into $\cS^{(k)}(G)$, which keeps $\theta$ equality-free at the $r=0$ base case of Lemma~\ref{lem:family}.
 
 \begin{lemma}[Off-Diagonal Ladder Index, Chain Height, and Universal-Set Representability]\label{lem:theta-props}
 Let $G$ be any $(H_{t_0},\overline{M}_{t_0},K_{c_0}^{\mathrm{irrefl}})$-free graph.
-\begin{enumerate}
+\begin{enumerate}[label=\textup{(\arabic*)},ref=\textup{(\arabic*)}]
   \item No $\bar{z}^{(1)},\dots,\bar{z}^{(L_\theta)}\in V(G)^K$ and $y_1,\dots,y_{L_\theta}\in V(G)$ satisfy $\theta(y_j;\bar{z}^{(i)})$ for all $1\le i<j\le L_\theta$ and $\neg\theta(y_j;\bar{z}^{(i)})$ for all $1\le j<i\le L_\theta$, nor with $<$ and $>$ swapped (regardless of the diagonal $i=j$). Consequently, every strict inclusion chain $\emptyset\neq X_1\subsetneq\dots\subsetneq X_h$ of $\theta$-definable subsets of $V(G)$ satisfies $h\le d$.
   \item For every $k\ge L$, if $\Real_k(V(G))$ holds, then $V(G)=\bigcup_{i=1}^p N_G(a_i)$ for some $p\in[L-1]$ and vertices $a_1,\dots,a_p\in V(G)$, and hence $V(G)\in\cS^{(k)}(G)$.
 \end{enumerate}
@@ -212,24 +229,27 @@ The biclique bounds that make the Hasse diagram of $\cS^{(k)}(G)$ sparse all sha
 
 \begin{lemma}[Single-Threshold Family Lemma]\label{lem:family}
 Let $G$ be $(H_{t_0},\overline{M}_{t_0},K_{c_0}^{\mathrm{irrefl}})$-free, $k\ge\max(Q_0+L-1,\,N_0+1)$, $T:=k^{M_{\max}+1}$, and $B(P):=k^{M_{\max}-P+1}$ (so $B(0)=T$ and $B(M_{\max}+1)=1$). No family $(F_m)_{m\in[T]}$ of subsets of $V(G)$ and nonempty set $W\subseteq\bigcap_{m=1}^T F_m$ can simultaneously satisfy:
-\begin{enumerate}
-  \item[\textnormal{(A)}] \emph{Matching:} for every $m\in[T]$ and $Y\subseteq V(G)$ with $1\le |Y|\le k$, some $a\in V(G)$ satisfies $N_G(a)\cap Y = F_m\cap Y$;
-  \item[\textnormal{(B)}] \emph{Rigidity:} for every $X\in\cS^{(k)}(G)$ with $W\subseteq X$, at most one $m\in[T]$ satisfies $X\subseteq F_m$;
-  \item[\textnormal{(C)}] \emph{Rarity:} for every $Y\subseteq V(G)$ ($1\le |Y|\le k$) and $Z\subseteq Y$, if fewer than $k$ vertices $a\in V(G)$ satisfy $N_G(a)\cap Y=Z$, then fewer than $k$ indices $m\in[T]$ satisfy $F_m\cap Y=Z$.
+\begin{enumerate}[label=\textup{(\Alph*)},ref=\textup{(\Alph*)}]
+  \item \emph{Matching:} for every $m\in[T]$ and $Y\subseteq V(G)$ with $1\le |Y|\le k$, some $a\in V(G)$ satisfies $N_G(a)\cap Y = F_m\cap Y$;
+  \item \emph{Rigidity:} for every $X\in\cS^{(k)}(G)$ with $W\subseteq X$, at most one $m\in[T]$ satisfies $X\subseteq F_m$;
+  \item \emph{Rarity:} for every $Y\subseteq V(G)$ ($1\le |Y|\le k$) and $Z\subseteq Y$, if fewer than $k$ vertices $a\in V(G)$ satisfy $N_G(a)\cap Y=Z$, then fewer than $k$ indices $m\in[T]$ satisfy $F_m\cap Y=Z$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Fix $w_0\in W$. Call a tuple $\bigl(I,r,(\bar{a}^{(s)},\bar{b}^{(s)})_{s=1}^r,(c_t)_{t=1}^r\bigr)$ with $(\bar{a}^{(s)},\bar{b}^{(s)})\in V(G)^{p_s}\times V(G)^{p_s}$ and $c_t\in V(G)$ a \emph{valid state of potential $P$} if $I\subseteq[T]$ has $|I|\ge B(P)$, $0\le r\le Q_0-1$, $1\le p_s\le L-1$, $P=\sum_{s=1}^r p_s\le M_{\max}$, and---setting $C_s:=\bigcup_{i=1}^{p_s} N_G(a^{(s)}_i)$ and $X:=\bigcap_{s=1}^r C_s$ (with $X:=V(G)$ when $r=0$)---the following conditions hold:
-\begin{enumerate}
-  \item[\textnormal{(i)}] $b^{(s)}_j\in F_m$ and $c_t\notin F_m$ for all $m\in I$, $s,t\in[r]$, and $j\in[p_s]$;
-  \item[\textnormal{(ii)}] $E_G(a^{(s)}_i,b^{(s)}_j)$ holds if and only if $i\ge j$, for all $s\in[r]$ and $i,j\in[p_s]$;
-  \item[\textnormal{(iii)}] $c_t\in C_s$ holds if and only if $s<t$, for all $s,t\in[r]$.
-\end{enumerate}
+Fix $w_0\in W$. Call a tuple $\bigl(I,r,(\bar{a}^{(s)},\bar{b}^{(s)})_{s=1}^r,(c_t)_{t=1}^r\bigr)$ with $(\bar{a}^{(s)},\bar{b}^{(s)})\in V(G)^{p_s}\times V(G)^{p_s}$ and $c_t\in V(G)$ a \emph{valid state of potential $P$} if $I\subseteq[T]$ has $|I|\ge B(P)$, $0\le r\le Q_0-1$, $1\le p_s\le L-1$, $P=\sum_{s=1}^r p_s\le M_{\max}$, and---setting $C_s:=\bigcup_{i=1}^{p_s} N_G(a^{(s)}_i)$ and $X:=\bigcap_{s=1}^r C_s$ (with $X:=V(G)$ when $r=0$)---the following three conditions hold:
+\begin{align}
+  b^{(s)}_j\in F_m \text{ and } c_t\notin F_m
+    &\qquad\text{for all } m\in I,\; s,t\in[r],\; j\in[p_s], \label{eq:state-mem}\\
+  E_G(a^{(s)}_i,b^{(s)}_j) \iff i\ge j
+    &\qquad\text{for all } s\in[r],\; i,j\in[p_s], \label{eq:state-half}\\
+  c_t\in C_s \iff s<t
+    &\qquad\text{for all } s,t\in[r]. \label{eq:state-clause}
+\end{align}
 
 We prove by downward induction on $P\in[0,M_{\max}]$ that no valid state of potential $P$ exists, ruling out the initial state $r=P=0$ and $I=[T]$. Since $P>M_{\max}$ is impossible, it suffices to derive from any valid state of potential $P$ either a contradiction or a valid state of potential $P+1$. Put $B':=B(P+1)\ge 1$, so $|I|\ge kB'$. Every test set invoked below is nonempty of size at most $\max(Q_0+L-1,N_0)\le k$, so~(A) matches any $F_{m_0}$ ($m_0\in I$) on it. We first describe two potential-raising moves available on any subset $I'\subseteq I$ with $|I'|\ge B'$.
 
-\emph{Move \textup{Expand}$(s,b)$.} Given $s\in[r]$ and $b\in(\bigcap_{m\in I'}F_m)\setminus C_s$, choose any $m_0\in I'$ and match $F_{m_0}$ on $\{b^{(s)}_1,\dots,b^{(s)}_{p_s},b,c_1,\dots,c_s\}$ via a vertex $a^{(s)}_{p_s+1}\in V(G)$, setting $b^{(s)}_{p_s+1}:=b$. This extends~(ii) and preserves~(iii) because $c_t\notin F_{m_0}$ for all $t\le s$. If $p_s=L-1$, reversing the index order on $[L]$ contradicts Lemma~\ref{lem:tuple-bounds}(1); otherwise incrementing $p_s\leftarrow p_s+1$ yields a valid state of potential $P+1$ on $I'$.
+\emph{Move \textup{Expand}$(s,b)$.} Given $s\in[r]$ and $b\in(\bigcap_{m\in I'}F_m)\setminus C_s$, choose any $m_0\in I'$ and match $F_{m_0}$ on $\{b^{(s)}_1,\dots,b^{(s)}_{p_s},b,c_1,\dots,c_s\}$ via a vertex $a^{(s)}_{p_s+1}\in V(G)$, setting $b^{(s)}_{p_s+1}:=b$. This extends~\eqref{eq:state-half} and preserves~\eqref{eq:state-clause} because $c_t\notin F_{m_0}$ for all $t\le s$ by~\eqref{eq:state-mem}. If $p_s=L-1$, reversing the index order on $[L]$ contradicts Lemma~\ref{lem:tuple-bounds}(1); otherwise incrementing $p_s\leftarrow p_s+1$ yields a valid state of potential $P+1$ on $I'$.
 
 \emph{Move \textup{AddClause}$(c)$.} Given $W\subseteq X$ and $c\in X\setminus\bigcup_{m\in I'}F_m$, set $c_{r+1}:=c$ and $b^{(r+1)}_1:=w_0$, match $F_{m_0}$ ($m_0\in I'$) on $\{w_0,c_1,\dots,c_{r+1}\}$ via a vertex $a^{(r+1)}_1\in V(G)$, and set $C_{r+1}:=N_G(a^{(r+1)}_1)$. If $r+1<Q_0$, incrementing $r\leftarrow r+1$ gives a valid state of potential $P+1$ on $I'$. If instead $r+1=Q_0$, set $c_{Q_0+1}:=w_0\in X\cap C_{Q_0}$, so $c_t\in C_s$ holds for all $1\le s<t\le Q_0+1=R_{L-1}(L+1)$. Coloring each pair $\{s<t\}$ by the least $i\in[p_s]\subseteq[L-1]$ with $E_G(a^{(s)}_i,c_t)$ extracts $s_1<\dots<s_{L+1}$ monochromatic in some $i^*$; then $E_G(a^{(s_q)}_{i^*},c_{s_{\ell+1}})$ holds if and only if $q\le\ell$ on $[L]$, contradicting Lemma~\ref{lem:tuple-bounds}(1).
 
@@ -248,13 +268,15 @@ Lemma~\ref{lem:family} directly yields our central edge-factorization reformulat
 
 \begin{corollary}[Single-Threshold Biclique-Freeness and Residual Colorability]\label{cor:bicliques}
 For any $(H_{t_0},\overline{M}_{t_0},K_{c_0}^{\mathrm{irrefl}})$-free graph $G$ and $k\ge\max(Q_0+L-1,\,N_0+1)$, put $\cS(G):=\cS^{(k)}(G)$ and $T:=k^{M_{\max}+1}$, and define
-\begin{align*}
+\begin{equation}\label{eq:hasse-relations}
+\begin{aligned}
   I_{\min}(G) &:= \bigl\{(w,X)\in V(G)\times\cS(G) : w\in X \wedge \neg\exists Y\in\cS(G)\,(w\in Y\subsetneq X)\bigr\}, \\
   H_{\mathrm{cov}}(G) &:= \bigl\{(Y,X)\in\cS(G)^2 : Y\subsetneq X \wedge \neg\exists Z\in\cS(G)\,(Y\subsetneq Z\subsetneq X)\bigr\}, \\
   E_{\mathrm{res}}(G) &:= \bigl\{(u,w)\in E_G : \neg\exists X\in\cS(G)\,(w\in X\subseteq N_G(u))\bigr\}, \\
   J_{\max}(G) &:= \bigl\{(u,X)\in V(G)\times\cS(G) : X\subseteq N_G(u) \\
   &\qquad\qquad\qquad\qquad \wedge \neg\exists X'\in\cS(G)\,(X\subsetneq X'\subseteq N_G(u))\bigr\},
-\end{align*}
+\end{aligned}
+\end{equation}
 together with the symmetrized off-diagonal residual edge set
 \begin{align*}
   E_{\mathrm{res}}^{\mathrm{offdiag}}(G) := \bigl\{&\{u,w\}\subseteq V(G) : u\neq w \\
@@ -317,7 +339,7 @@ If instead both Y-col and Z-row hold, set $x_u:=z_{u,1}$ and $w_v:=y_{1,v}$ for 
 In both cases $x_1,\dots,x_{m_2}$ are pairwise distinct because $y_{u,u}$ separates $x_u$ from every other $x_{u'}$. Color $G$ by $U_L:=\{x_u:u\in[m_2]\}$, $U_R:=\{w_v:v\in[m_2]\}$, $U_D:=\{y_{a,a}:a\in[m_2]\}$, and $U_E:=\{y_{b,c}:\{b,c\}\in E(F_0^*)\}$ (overlaps permitted). By~\eqref{eq:grid-sep}, any witness $(w_v,y_{a,a},y_{b,c})\in U_R\times U_D\times U_E$ for $\psi_{\mathrm{sub}}(x_u,x_{u'})$ forces $a=u'=v$, $b=u$, and $c=v=u'$, so $\{u,u'\}=\{b,c\}\in E(F_0^*)$. Conversely, $(w_{u'},y_{u',u'},y_{u,u'})$ witnesses every $\{u,u'\}\in E(F_0^*)$. Hence $F_0^*\in\sT_{\mathrm{sub}}(G)$, a contradiction.
 \end{proof}
 
-We now assemble the auxiliary simple host graph $H_{\mathrm{simp}}(G)$ encoding the edge factorization of Corollary~\ref{cor:bicliques}. Three obstructions force its four-sort layout: dropping $P_{\mathrm{top}}$ by attaching $J_{\max}$ directly to $P_S$ would create false paths $u-(\mathrm{set},X)-w$ between non-adjacent vertices sharing a minimal container $X\in\cS(G)$; dropping $P_{\mathrm{loop}}$ would prevent any equality-free $\ep$-formula on an irreflexive host from recovering an isolated residual self-loop $(u,u)\in E_{\mathrm{res}}(G)$, whereas a degree-$1$ pendant enforces $u=w$ without equality; and the undirected cover edges $H_{\mathrm{cov}}$ will be oriented strictly downward in Section~\ref{sec:converse} via height coloring so walks cannot climb up and back down poset chains.
+We now assemble the auxiliary simple host graph $H_{\mathrm{simp}}(G)$ encoding the relations~\eqref{eq:hasse-relations} of Corollary~\ref{cor:bicliques}. Three obstructions force its four-sort layout: dropping $P_{\mathrm{top}}$ by attaching $J_{\max}$ directly to $P_S$ would create false paths $u-(\mathrm{set},X)-w$ between non-adjacent vertices sharing a minimal container $X\in\cS(G)$; dropping $P_{\mathrm{loop}}$ would prevent any equality-free $\ep$-formula on an irreflexive host from recovering an isolated residual self-loop $(u,u)\in E_{\mathrm{res}}(G)$, whereas a degree-$1$ pendant enforces $u=w$ without equality; and the undirected cover edges $H_{\mathrm{cov}}$ will be oriented strictly downward in Section~\ref{sec:converse} via height coloring so walks cannot climb up and back down poset chains.
 
 \begin{definition}[4-Sort Simple Host Graph $H_{\mathrm{simp}}(G)$]\label{def:host}
 For an $(H_{t_0},\overline{M}_{t_0},K_{c_0}^{\mathrm{irrefl}})$-free monadically dependent class $\cC$, fix $k_0(\cC),M_0(\cC)$ from Lemma~\ref{lem:no-coding}, set $k^*:=\max\bigl(k_0(\cC),\,Q_0+L-1,\,N_0+1\bigr)$, $T:=(k^*)^{M_{\max}+1}$, and $\cS(G):=\cS^{(k^*)}(G)$. For every $G\in\cC$, define the irreflexive (simple) graph $H_{\mathrm{simp}}(G)$ on the disjoint union of four vertex sorts
@@ -328,13 +350,13 @@ For an $(H_{t_0},\overline{M}_{t_0},K_{c_0}^{\mathrm{irrefl}})$-free monadically
   P_{\mathrm{top}} &:= \{(\mathrm{top},X):X\in\cS(G)\},
 \end{align*}
 whose undirected edges are exclusively:
-\begin{enumerate}
-  \item[\textup{(E1)}] $\{(\mathrm{vtx},u),(\mathrm{vtx},w)\}$ for $\{u,w\}\in E_{\mathrm{res}}^{\mathrm{offdiag}}(G)$;
-  \item[\textup{(E2)}] $\{(\mathrm{vtx},u),(\mathrm{loop},u)\}$ for $(u,u)\in E_{\mathrm{res}}(G)$;
-  \item[\textup{(E3)}] $\{(\mathrm{vtx},u),(\mathrm{top},X)\}$ for $(u,X)\in J_{\max}(G)$;
-  \item[\textup{(E4)}] $\{(\mathrm{top},X),(\mathrm{set},X)\}$ for $X\in\cS(G)$;
-  \item[\textup{(E5)}] $\{(\mathrm{vtx},w),(\mathrm{set},X)\}$ for $(w,X)\in I_{\min}(G)$; and
-  \item[\textup{(E6)}] $\{(\mathrm{set},Y),(\mathrm{set},X)\}$ for $(Y,X)\in H_{\mathrm{cov}}(G)$.
+\begin{enumerate}[label=\textup{(E\arabic*)},ref=\textup{(E\arabic*)}]
+  \item $\{(\mathrm{vtx},u),(\mathrm{vtx},w)\}$ for $\{u,w\}\in E_{\mathrm{res}}^{\mathrm{offdiag}}(G)$;
+  \item $\{(\mathrm{vtx},u),(\mathrm{loop},u)\}$ for $(u,u)\in E_{\mathrm{res}}(G)$;
+  \item $\{(\mathrm{vtx},u),(\mathrm{top},X)\}$ for $(u,X)\in J_{\max}(G)$;
+  \item $\{(\mathrm{top},X),(\mathrm{set},X)\}$ for $X\in\cS(G)$;
+  \item $\{(\mathrm{vtx},w),(\mathrm{set},X)\}$ for $(w,X)\in I_{\min}(G)$; and
+  \item $\{(\mathrm{set},Y),(\mathrm{set},X)\}$ for $(Y,X)\in H_{\mathrm{cov}}(G)$.
 \end{enumerate}
 \end{definition}
 
@@ -362,7 +384,11 @@ whose undirected edges are exclusively:
 \caption{The $4$-sort simple host graph $H_{\mathrm{simp}}(G)$ of Definition~\ref{def:host}: residual edges stay inside $P_0$ and $P_{\mathrm{loop}}$, while Section~\ref{sec:converse} colors $P_S$ by chain height to orient the undirected cover edges \textup{(E6)} strictly downward and recover every non-residual edge $E_G(u,w)$ along a path $u \to (\mathrm{top},X_1) \to (\mathrm{set},X_1) \to \dots \to (\mathrm{set},X_m) \to w$.}\label{fig:host}
 \end{figure}
 
-We now prove directly that $\cH_{\mathrm{simp}}:=\{H_{\mathrm{simp}}(G):G\in\cC\}$ is nowhere dense. If arbitrarily large shallow clique minors existed in $\cH_{\mathrm{simp}}$, we could extract a fixed-profile grid of cross-disjoint short paths and try to FO-transduce an arbitrary simple graph $F_0$ inside $G$. The central obstacle is that unary colors on $G$ constrain each coordinate of a $K$-tuple independently, allowing existential witnesses in FO formulas to form \emph{mixed tuples} that draw coordinates from different grid cells. To defeat mixed tuples, $2K$-homogenization together with Activity, Slide, and reserve buckets $R_{p,c}$ first filters out constant mixed tuples via $\NonConst_p$; property~\textup{(TS)} Two-Slot (via Lemma~\ref{lem:no-coding}) then forces each active set to have diameter at most $1$ in a subdivided graph $F$; property~\textup{(IC)} Index-Conservation (via $K_{R,R}$-freeness) forces adjacent mixed tuples to share an active index, bounding each $\Psi_{\mathrm{step}}$ to odd distance at most $D=2k_{\mathrm{mid}}-1$; and property~\textup{(BL)} Binding links endpoints back to vertices of $G$ when $s_0\neq P_0$ (a case that cannot be avoided, since a depth-$1$ $K_n$ minor can live purely inside $P_S$ as a $2$-layer vertex/pair poset). Finally, subdividing each edge of $F_0$ to exact length $L_{\mathrm{sub}}=2k_{\mathrm{mid}}+2=D+3$ makes opposite-end switches cost $L_{\mathrm{sub}}-1=D+2>D$ (whereas at $L_{\mathrm{sub}}=D+1$ they cost $D$ and fire false edges) while confining tail-switches to $k\le k_{\mathrm{mid}}-1$ and head-switches to $k\ge k_{\mathrm{mid}}+2$, leaving a protected middle zone at layer $k_{\mathrm{mid}}+1$ that pins $e_{k_{\mathrm{mid}}+1}=(u\to v)$ (Figure~\ref{fig:subdiv}).
+We now prove directly that $\cH_{\mathrm{simp}}:=\{H_{\mathrm{simp}}(G):G\in\cC\}$ is nowhere dense. If arbitrarily large shallow clique minors existed in $\cH_{\mathrm{simp}}$, we could extract a fixed-profile grid of cross-disjoint short paths and attempt to FO-transduce an arbitrary simple graph $F_0$ inside $G$. The central obstacle is that unary colors on $G$ constrain each coordinate of a $K$-tuple independently, allowing existential witnesses in FO formulas to form \emph{mixed tuples} that draw coordinates from different grid cells.
+
+To defeat mixed tuples, $2K$-homogenization together with Activity, Slide, and reserve buckets $R_{p,c}$ first filters out constant mixed tuples via $\NonConst_p$. Property~\textup{(TS)} Two-Slot (via Lemma~\ref{lem:no-coding}) then forces each active set to have diameter at most $1$ in a subdivided graph $F$, while property~\textup{(IC)} Index-Conservation (via $K_{R,R}$-freeness) forces adjacent mixed tuples to share an active index, bounding each $\Psi_{\mathrm{step}}$ to odd distance at most $D=2k_{\mathrm{mid}}-1$. Finally, property~\textup{(BL)} Binding links endpoints back to vertices of $G$ when $s_0\neq P_0$ (a case that cannot be avoided, since a depth-$1$ $K_n$ minor can live purely inside $P_S$ as a $2$-layer vertex/pair poset).
+
+Subdividing each edge of $F_0$ to exact length $L_{\mathrm{sub}}=2k_{\mathrm{mid}}+2=D+3$ then makes opposite-end switches cost $L_{\mathrm{sub}}-1=D+2>D$ (whereas at $L_{\mathrm{sub}}=D+1$ they cost $D$ and fire false edges). At the same time, it confines tail-switches to $k\le k_{\mathrm{mid}}-1$ and head-switches to $k\ge k_{\mathrm{mid}}+2$, leaving a protected middle zone at layer $k_{\mathrm{mid}}+1$ that pins $e_{k_{\mathrm{mid}}+1}=(u\to v)$ (Figure~\ref{fig:subdiv}).
 
 \begin{figure}[htbp]
 \centering
@@ -419,11 +445,11 @@ We now prove directly that $\cH_{\mathrm{simp}}:=\{H_{\mathrm{simp}}(G):G\in\cC\
 \end{figure}
 
 \begin{theorem}[Direct Nowhere-Denseness of $\cH_{\mathrm{simp}}$]\label{thm:nowhere-dense}
-For every $(H_{t_0},\overline{M}_{t_0},K_{c_0}^{\mathrm{irrefl}})$-free monadically dependent class $\cC$, the class $\cH_{\mathrm{simp}}:=\{H_{\mathrm{simp}}(G):G\in\cC\}$ is nowhere dense.
+For every monadically dependent $(H_{t_0},\overline{M}_{t_0},K_{c_0}^{\mathrm{irrefl}})$-free class $\cC$, the class $\cH_{\mathrm{simp}}:=\{H_{\mathrm{simp}}(G):G\in\cC\}$ is nowhere dense.
 \end{theorem}
 
 \begin{proof}
-We first establish uniform $K_{R,R}$-freeness for $R:=R_{\mathrm{bip}}(T;8,1)$ (noting $T=(k^*)^{M_{\max}+1}\ge 7^2\ge 2$). Given disjoint $U,V\subseteq V(H_{\mathrm{simp}}(G))$ forming a $K_{R,R}$ subgraph, color each $(u,v)\in U\times V$ by one of $8$ blocks: the two directions of~(E1) ($(a,b)\in E_{\mathrm{res}}$ or $(b,a)\in E_{\mathrm{res}}$), the two directions of~(E6) ($(Y,X)\in H_{\mathrm{cov}}$ or $(X,Y)\in H_{\mathrm{cov}}$), and the four cross-sort blocks~(E2)--(E5). Lemma~\ref{lem:bip-ramsey} ($\ell=1,c=8$) extracts a monochromatic $K_{T,T}$; since $K_{T,T}$ is connected, each cross-sort block places one side in each sort. By Corollary~\ref{cor:bicliques} (and maximum degree $1$ on~(E2) and~(E4)), every block is $K_{T,T}$-free, a contradiction. Thus $\cH_{\mathrm{simp}}$ is $K_{R,R}$-free.
+We first show that $\cH_{\mathrm{simp}}$ is uniformly $K_{R,R}$-free for $R:=R_{\mathrm{bip}}(T;8,1)$, where $T=(k^*)^{M_{\max}+1}\ge 7^2\ge 2$. Given disjoint $U,V\subseteq V(H_{\mathrm{simp}}(G))$ forming a $K_{R,R}$ subgraph, color each $(u,v)\in U\times V$ by one of $8$ blocks: the two directions of~(E1) ($(a,b)\in E_{\mathrm{res}}$ or $(b,a)\in E_{\mathrm{res}}$), the two directions of~(E6) ($(Y,X)\in H_{\mathrm{cov}}$ or $(X,Y)\in H_{\mathrm{cov}}$), and the four cross-sort blocks~(E2)--(E5). Lemma~\ref{lem:bip-ramsey} ($\ell=1,c=8$) extracts a monochromatic $K_{T,T}$; since $K_{T,T}$ is connected, each cross-sort block places one side in each sort. By Corollary~\ref{cor:bicliques} (and maximum degree $1$ on~(E2) and~(E4)), every block is $K_{T,T}$-free, a contradiction. Thus $\cH_{\mathrm{simp}}$ is $K_{R,R}$-free.
 
 Suppose now that $\cH_{\mathrm{simp}}$ is not nowhere dense: for some $r\ge 0$ and every $M'\ge 2$, some $H=H_{\mathrm{simp}}(G)$ ($G\in\cC$) contains $K_{2M'}$ as a depth-$r$ minor with pairwise disjoint branch sets $A_1,\dots,A_{M'},B_1,\dots,B_{M'}$ of radius at most $r$ around centers $a_i\in A_i$ and $b_j\in B_j$. If $a_i\in P_{\mathrm{loop}}$, then $|A_i|\ge 2$ (as $A_i$ touches $B_1$ and $B_2$), so replacing $a_i$ by its unique neighbor in $A_i\cap P_0$ preserves radius at most $r$; similarly we may assume $b_j\notin P_{\mathrm{loop}}$.
 
@@ -462,10 +488,10 @@ For $\bar{i},\bar{j}\in[N_1]^K$, write $\bar{w}^p[\bar{i},\bar{j}]:=((\bar{w}_{i
 \emph{Activity, Slide, and reserves.} A pattern $\tau$ at level $p$ is the order type of $(\bar{i},\bar{j})$, having $p_\tau\le k_p$ distinct rows $\bar{i}^*$ and $q_\tau\le k_p$ distinct columns $\bar{j}^*$. A row slot $a\in[p_\tau]$ is \emph{active} if varying $i^*_a$ strictly between $i^*_{a-1}$ and $i^*_{a+1}$ changes the represented vertex $[\cdot]_{s_p}$ (well-defined by~\textup{(Hom)}); column activity is analogous. Since $\bar{w}_{ij}^0=\bar{a}_i$ and $\bar{w}_{ij}^\ell=\bar{b}_j$, level~$0$ has no active column slots and level~$\ell$ has no active row slots.
 
 By \emph{Slide}, moving inactive slots one by one bottom-up to $1,2,\dots$ and top-down to $N_{\mathrm{hom}},N_{\mathrm{hom}}-1,\dots$ stays inside each slot's open interval and preserves the concrete vertex $[\cdot]_{s_p}\in V(H)$. This lands all rows in $[1,K]$ if no row slot is active, or all inactive rows in $[1,K]\cup[N_{\mathrm{hom}}-K+1,N_{\mathrm{hom}}]$ around a single active row $\alpha\in M_{\mathrm{mid}}:=[K+1,N_{\mathrm{hom}}-K]$ (and identically on columns). Embed $\iota_L:V_L\hookrightarrow M_{\mathrm{mid}}$ and $\iota_R:V_R\hookrightarrow M_{\mathrm{mid}}$ injectively, and define the reserve buckets $R_{p,c}:=\{(\bar{w}_{ij}^p)_c:i,j\in[K]\}$ and
-\[
+\begin{equation}\label{eq:nonconst}
   \NonConst_p(\bar{c}) :\equiv \neg\exists\bar{d}\in\prod_{c=1}^{k_p} R_{p,c}\,\Eq_{s_p}(\bar{c},\bar{d}),
-\]
-noting that $\Rep_{s_p}(\bar{c})$ and $\bar{c}\sim_\theta\bar{d}$ automatically imply $\Rep_{s_p}(\bar{d})$. Every genuine node $\bar{w}_{i,j}^p$ ($i,j\in M_{\mathrm{mid}}$) satisfies $\NonConst_p$: if $\Eq_{s_p}(\bar{w}_{i,j}^p,\bar{d})$ held for $\bar{d}$ supported on $[1,K]$, then~\textup{(Hom)} would force $w_{K+1,K+1}^p=[\bar{d}]_{s_p}=w_{K+2,K+2}^p$, contradicting~\eqref{eq:cross-disj}. For any valid tuple $\bar{c}$ with a grid representation, its active set $S(\bar{c}):=\iota_L^{-1}(\text{active rows})\cup\iota_R^{-1}(\text{active cols})$ is nonempty whenever $\NonConst_p(\bar{c})$ holds, by Slide.
+\end{equation}
+noting that $\Rep_{s_p}(\bar{c})$ and $\bar{c}\sim_\theta\bar{d}$ automatically imply $\Rep_{s_p}(\bar{d})$. Every genuine node $\bar{w}_{i,j}^p$ ($i,j\in M_{\mathrm{mid}}$) satisfies~\eqref{eq:nonconst}: if $\Eq_{s_p}(\bar{w}_{i,j}^p,\bar{d})$ held for $\bar{d}$ supported on $[1,K]$, then~\textup{(Hom)} would force $w_{K+1,K+1}^p=[\bar{d}]_{s_p}=w_{K+2,K+2}^p$, contradicting~\eqref{eq:cross-disj}. For any valid tuple $\bar{c}$ with a grid representation, its active set $S(\bar{c}):=\iota_L^{-1}(\text{active rows})\cup\iota_R^{-1}(\text{active cols})$ is nonempty whenever $\NonConst_p(\bar{c})$ holds, by Slide.
 
 \emph{Coloring and structural claims.} Color $G$ with the reserve buckets $R_{p,c}$ together with the unary predicates
 \begin{align*}
@@ -479,38 +505,42 @@ and $W_{p,c}:=\{(\bar{w}_{\iota_L(u),\iota_R(v)}^p)_c:(u,v)\in(V_L\times V_R)\ca
 \smallskip
 \noindent\textup{(TS) Two-Slot:} \emph{In any valid pattern with $k_p=K$, if two distinct slots $s\neq s'$ (row or column) are active, some coordinate $c\in[K]$ carries both.} Otherwise, partitioning $[K]$ into coordinates on $s$ ($\Xi$), coordinates on $s'$ ($\mathrm{Zeta}$), and the rest ($\mathrm{Const}$) and varying $s,s'$ over $M_0$-blocks ($2M_0+K-2\le N_{\mathrm{hom}}$) yields $M_0^2$ sets $X(u,v)\in\cS^{(k^*)}(G)\subseteq\cS^{(k_0)}(G)$ that are pairwise distinct: since $M_0\ge 3$, a $(<,<)$-equality would give $X(2,1')=X(3,3')=X(2,2')$, and a $(<,>)$-equality would give $X(2,3')=X(3,1')=X(2,2')$, contradicting activity of $s'$. This violates Lemma~\ref{lem:no-coding}.
 
-Consequently, every valid non-constant tuple has at most one active row and at most one active column. In particular, for any $\bar{c}^p\in\prod_c W_{p,c}$, the active set $S(\bar{c}^p)$ is either a single vertex or an edge of $F$, so $\diam_F(S(\bar{c}^p))\le 1$ (which is also immediate when $k_p=1$). Similarly, for $\bar{y}\in\prod_c A_{2m,c}$ (resp.\ $\prod_c B_{2m+1,c}$), we have $S(\bar{y})=\{z\}$ for some $z\in\Lambda_{2m}$ (resp.\ $\Lambda_{2m+1}$).
+Consequently, every valid non-constant tuple has at most one active row and at most one active column. In particular, for any $\bar{c}^p\in\prod_c W_{p,c}$, the active set $S(\bar{c}^p)$ is either a single vertex or an edge of $F$, so $\diam_F(S(\bar{c}^p))\le 1$ (which is also immediate when $k_p=1$). Similarly, for $\bar{y}\in\prod_c A_{2m,c}$ we have $S(\bar{y})=\{z\}$ for some $z\in\Lambda_{2m}$, and for $\bar{y}\in\prod_c B_{2m+1,c}$ we have $S(\bar{y})=\{z\}$ for some $z\in\Lambda_{2m+1}$.
 
 \smallskip
 \noindent\textup{(IC) Index-Conservation:} \emph{If $\Adj_{s_p,s_{p+1}}(\bar{c}^p,\bar{c}^{p+1})$ holds for valid non-constant tuples, then $S(\bar{c}^p)\cap S(\bar{c}^{p+1})\neq\emptyset$.} Otherwise pick $z\in S(\bar{c}^p)$ and $z'\in S(\bar{c}^{p+1})$, and Slide both tuples independently, preserving $[\cdot]_{s_p},[\cdot]_{s_{p+1}}$ and hence $\Adj$. On each axis, at most two distinct values remain in $M_{\mathrm{mid}}$ ($|M_{\mathrm{mid}}|\ge 2R$). Re-placing them inside $M_{\mathrm{mid}}$ while preserving relative order so $z$ and $z'$ vary over $R$-blocks (holding any other active value fixed, using at most $2R$ slots) preserves joint order types and produces $R+R$ distinct vertices (disjoint across sides because $H$ is simple) forming $K_{R,R}$ in $H$, contradicting $K_{R,R}$-freeness.
 
 \smallskip
 \noindent\textup{(BL) Binding:} Define the binding formula
-\[
+\begin{equation}\label{eq:bindl}
   \BindL(x,\bar{y}) :\equiv
   \begin{cases}
     U_X(x)\wedge (y_1=x) & \text{if } k_0=1, \\
     U_X(x)\wedge\theta(x;\bar{y})\wedge\forall x'\,\bigl((U_X(x')\wedge\theta(x';\bar{y}))\to x'=x\bigr) & \text{if } k_0=K.
   \end{cases}
-\]
-\emph{For every valid non-constant $\bar{y}\in\prod_c A_{0,c}$ with $S(\bar{y})=\{u^*\}$, if $\BindL(x_{\iota_L(u)},\bar{y})$ holds, then $u^*=u$.} When $k_0=1$, this is immediate from distinctness of $a_i$. When $k_0=K$, Slide $\bar{y}$ around $\alpha:=\iota_L(u^*)\in M_{\mathrm{mid}}$ to obtain $\tilde{y}(\alpha)$.
+\end{equation}
+\emph{For every valid non-constant $\bar{y}\in\prod_c A_{0,c}$ with $S(\bar{y})=\{u^*\}$, if $\BindL(x_{\iota_L(u)},\bar{y})$ in~\eqref{eq:bindl} holds, then $u^*=u$.} When $k_0=1$, this is immediate from distinctness of $a_i$. When $k_0=K$, Slide $\bar{y}$ around $\alpha:=\iota_L(u^*)\in M_{\mathrm{mid}}$ to obtain $\tilde{y}(\alpha)$.
 
 Since $|M_{\mathrm{mid}}|\ge\max(L_\theta,M_{\mathrm{neq}})$, as $i,\alpha'$ vary over $M_{\mathrm{mid}}$ the truth value of $x_i\in\theta(G;\tilde{y}(\alpha'))$ depends solely on $\otp(i,\alpha')\in\{<,=,>\}$, giving a triple of bits $(c_<,c_=,c_>)$. Lemma~\ref{lem:theta-props}(1) forces $c_<=c_>$, and Lemma~\ref{lem:tuple-bounds}(2) (since $k^*\ge M_{\mathrm{neq}}$) rules out $(1,0,1)$. At $\alpha'=\alpha$, satisfaction of $\theta(x_{\iota_L(u)};\bar{y})$ rules out $(0,0,0)$, while uniqueness over $U_X$ rules out $(1,1,1)$ because $|U_X|=|V(F_0^+)|\ge 2$. Only $(0,1,0)$ remains, forcing $u^*=u$.
 
 \emph{Exact FO recovery of $F_0$.} Define
-\begin{align*}
+\begin{equation}\label{eq:psi-step}
+\begin{aligned}
   \Psi_{\mathrm{step}}(\bar{c}^0,\bar{c}^\ell) &:\equiv \exists\bar{c}^1\dots\exists\bar{c}^{\ell-1}\,\biggl(\bigwedge_{p=1}^{\ell-1}\Bigl(\bigwedge_{c=1}^{k_p}W_{p,c}(c^p_c)\wedge\NonConst_p(\bar{c}^p)\Bigr) \\
   &\qquad\qquad\qquad\qquad \wedge \bigwedge_{p=0}^{\ell-1}\Adj_{s_p,s_{p+1}}(\bar{c}^p,\bar{c}^{p+1})\biggr).
-\end{align*}
-Whenever $\Psi_{\mathrm{step}}(\bar{c}^0,\bar{c}^\ell)$ holds between $S(\bar{c}^0)=\{z_L\}\subseteq V_L$ and $S(\bar{c}^\ell)=\{z_R\}\subseteq V_R$, picking $v_p\in S(\bar{c}^p)\cap S(\bar{c}^{p+1})$ ($0\le p<\ell$, so $v_0=z_L$ and $v_{\ell-1}=z_R$) via~\textup{(IC)} gives $\dist_F(z_L,z_R)\le\sum_{p=1}^{\ell-1}\dist_F(v_{p-1},v_p)\le\ell-1$ by~\textup{(TS)}; because $F$ is bipartite on $(V_L,V_R)$, $\dist_F(z_L,z_R)$ is odd and at most $\ell-1$, hence at most $D$. Now set $\nu_{\mathrm{tr}}(x):\equiv U_{\mathrm{out}}(x)$, $A_{L_{\mathrm{sub}},c}:=A_{0,c}$, and $\eta_{\mathrm{tr}}(x,y):\equiv\eta_{\mathrm{dir}}(x,y)\vee\eta_{\mathrm{dir}}(y,x)$, where
-\begin{align*}
+\end{aligned}
+\end{equation}
+Whenever $\Psi_{\mathrm{step}}(\bar{c}^0,\bar{c}^\ell)$ in~\eqref{eq:psi-step} holds between $S(\bar{c}^0)=\{z_L\}\subseteq V_L$ and $S(\bar{c}^\ell)=\{z_R\}\subseteq V_R$, picking $v_p\in S(\bar{c}^p)\cap S(\bar{c}^{p+1})$ ($0\le p<\ell$, so $v_0=z_L$ and $v_{\ell-1}=z_R$) via~\textup{(IC)} gives $\dist_F(z_L,z_R)\le\sum_{p=1}^{\ell-1}\dist_F(v_{p-1},v_p)\le\ell-1$ by~\textup{(TS)}; because $F$ is bipartite on $(V_L,V_R)$, $\dist_F(z_L,z_R)$ is odd and at most $\ell-1$, hence at most $D$. Now set $\nu_{\mathrm{tr}}(x):\equiv U_{\mathrm{out}}(x)$, $A_{L_{\mathrm{sub}},c}:=A_{0,c}$, and $\eta_{\mathrm{tr}}(x,y):\equiv\eta_{\mathrm{dir}}(x,y)\vee\eta_{\mathrm{dir}}(y,x)$, where
+\begin{equation}\label{eq:eta-dir}
+\begin{aligned}
   \eta_{\mathrm{dir}}(x,y) \;:\equiv\; \exists\bar{y}_0\dots\exists\bar{y}_{L_{\mathrm{sub}}}\,\Biggl(&\BindL(x,\bar{y}_0)\wedge\BindL(y,\bar{y}_{L_{\mathrm{sub}}}) \\
   &\wedge \bigwedge_{m=0}^{k_{\mathrm{mid}}+1}\Bigl(\bigwedge_{c=1}^{k_0}A_{2m,c}(y_{2m,c})\wedge\NonConst_0(\bar{y}_{2m})\Bigr) \\
   &\wedge \bigwedge_{m=0}^{k_{\mathrm{mid}}}\Bigl(\bigwedge_{c=1}^{k_\ell}B_{2m+1,c}(y_{2m+1,c})\wedge\NonConst_\ell(\bar{y}_{2m+1}) \\
   &\qquad \wedge \Psi_{\mathrm{step}}(\bar{y}_{2m},\bar{y}_{2m+1})\wedge\Psi_{\mathrm{step}}(\bar{y}_{2m+2},\bar{y}_{2m+1})\Bigr)\Biggr).
-\end{align*}
+\end{aligned}
+\end{equation}
 
-For the forward direction, every oriented edge $e=(u\to v)\in E(F_0)$ satisfies $\eta_{\mathrm{dir}}(x_{\iota_L(u)},x_{\iota_L(v)})$ via the genuine tuples along the path $(x_{e,0},\dots,x_{e,L_{\mathrm{sub}}})$ subdividing $e$.
+In the forward direction, every oriented edge $e=(u\to v)\in E(F_0)$ satisfies~\eqref{eq:eta-dir} at $(x_{\iota_L(u)},x_{\iota_L(v)})$ via the genuine tuples along the path $(x_{e,0},\dots,x_{e,L_{\mathrm{sub}}})$ subdividing $e$.
 
 Conversely, suppose $\eta_{\mathrm{dir}}(x_{\iota_L(u)},x_{\iota_L(v)})$ holds for $u,v\in V(F_0)$. Any witness produces active vertices $z_0=u$ (by~\textup{(BL)}), $z_k=x_{e_k,k}\in\Lambda_k$ for $1\le k\le L_{\mathrm{sub}}-1$, and $z_{L_{\mathrm{sub}}}=v$ with $\dist_F(z_k,z_{k+1})\le D=L_{\mathrm{sub}}-3$ for every $0\le k<L_{\mathrm{sub}}$. Since $L_{\mathrm{sub}}-1>D$, we must have $a_{e_1}=u$ and $b_{e_{L_{\mathrm{sub}}-1}}=v$.
 
@@ -531,10 +561,10 @@ If $\cD$ is a nowhere dense class of finite partially reflexive graphs and $\cC\
 Write $\sT=(\nu,\eta)\circ\Gamma_\sigma$ with $\sigma$ disjoint from the colors $\tau$ of $\phi(\bar{x},\bar{y})$ ($|\bar{x}|=|\bar{y}|=t$). Substituting $\eta(u,v)$ for $E(u,v)$ in $\phi$ and relativizing every existential quantifier to $\nu$ yields an $\ep$-formula $\psi(\bar{x},\bar{y})$ over $(\sigma\cup\tau)$-colored graphs such that $\sI(H^+)^{+\tau}\models\phi(\bar{a},\bar{b})$ holds if and only if $H^{+\tau}\models\psi(\bar{a},\bar{b})$ holds, for all $\bar{a},\bar{b}\in\nu(H^+)^t$.
 
 Put $\psi$ in disjunctive normal form
-\[
+\begin{equation}\label{eq:psi-dnf}
   \psi(\bar{x},\bar{y}) \equiv \bigvee_{m=1}^M\exists\bar{z}_m\,\gamma_m(\bar{x},\bar{y},\bar{z}_m).
-\]
-Quotienting $\{\bar{x},\bar{y},\bar{z}_m\}$ by the equality atoms of each conjunction $\gamma_m$ yields finite colored pattern graphs $Q_m$ ($|V(Q_m)|\le s$) with tuples $\bar{x}^{(m)},\bar{y}^{(m)}\in V(Q_m)^t$ such that $H^{+\tau}\models\psi(\bar{a},\bar{b})$ holds if and only if some homomorphism $h:Q_m\to H^{+\tau}$ satisfies $h(\bar{x}^{(m)})=\bar{a}$ and $h(\bar{y}^{(m)})=\bar{b}$.
+\end{equation}
+Quotienting $\{\bar{x},\bar{y},\bar{z}_m\}$ by the equality atoms of each conjunction $\gamma_m$ in~\eqref{eq:psi-dnf} yields finite colored pattern graphs $Q_m$ ($|V(Q_m)|\le s$) with tuples $\bar{x}^{(m)},\bar{y}^{(m)}\in V(Q_m)^t$ such that $H^{+\tau}\models\psi(\bar{a},\bar{b})$ holds if and only if some homomorphism $h:Q_m\to H^{+\tau}$ satisfies $h(\bar{x}^{(m)})=\bar{a}$ and $h(\bar{y}^{(m)})=\bar{b}$.
 
 Suppose for contradiction that for arbitrarily large $N$ there exist $H\in\cD$, a coloring $H^+$ (denoting $H^{+\tau}$), and $\bar{a}_1,\dots,\bar{a}_N\in V(H)^t$ with homomorphisms $h_{ij}:Q_{m(i,j)}\to H^+$ ($1\le i<j\le N$) and $H^+\not\models\psi(\bar{a}_i,\bar{a}_i)$ ($i\in[N]$). Comparing two pairs $(i,j)$ and $(i',j')$ involves up to $4$ indices---$3$-tuple homogeneity fails on $h_{ij}(u)=g(i+j)$, where $h_{14}=h_{23}$---so we apply $4$-uniform Ramsey's theorem and reserve two top-padding indices $\{n+1,n+2\}$ to normalize $2$- and $3$-element unions into the same $4$-subset color class, taking $n\ge 5$ so Twin-Duplication below can insert a twin index into any subset of size at most $4$.
 
@@ -568,12 +598,14 @@ Now split $[2,n-1]$ into $I_1:=\{2,\dots,m+1\}$ and $I_2:=\{m+2,\dots,2m+1\}$, w
 For each $(i,j)\in I_1\times I_2$, we have $L(i)\neq R(j)$, and Twin-Duplication ensures every $h_{ij}(u_q)$ ($1\le q<r$) is private to $(i,j)$ and outside $L(I_1)\cup R(I_2)$ (since $j<n$ and $i>1$ force $(i,j)\neq(i',n)$ and $(i,j)\neq(1,j')$). Shortening $(h_{ij}(u_0),\dots,h_{ij}(u_r))$ therefore yields a simple path $P_{ij}$ of length in $[1,r]$ in $H^{\mathrm{simp}}$ whose interior $\operatorname{int}(P_{ij})$ is private to $(i,j)$ and disjoint from $L(I_1)\cup R(I_2)$.
 
 Because $I_1<I_2$, these paths connect $L(I_1)$ to $R(I_2)$ and yield a subdivided $K_p$ whose $\binom{p}{2}$ right vertices $R(j_{\alpha,\beta})$ can be absorbed into the branch sets $B_\alpha$ so that the last edge of $P_{i_\beta,j_{\alpha,\beta}}$ links $B_\alpha$ and $B_\beta$. Concretely, given any $p\ge 1$, take $n\ge\max\bigl(5,\,2\max(p,\binom{p}{2})+2\bigr)$ (so $m\ge\max(p,\binom{p}{2})$), choose distinct $i_1,\dots,i_p\in I_1$ and distinct $(j_{\alpha,\beta})_{1\le\alpha<\beta\le p}$ in $I_2$, and set
-\begin{align*}
+\begin{equation}\label{eq:branch-sets}
+\begin{aligned}
   B_\alpha &:= \{L(i_\alpha)\} \;\cup\; \bigcup_{\beta\in[p]\setminus\{\alpha\}} \operatorname{int}\bigl(P_{i_\alpha,\,j_{\min(\alpha,\beta),\max(\alpha,\beta)}}\bigr) \\
   &\qquad \cup\; \{R(j_{\alpha,\beta}) : \alpha<\beta\le p\}
   \qquad (\alpha\in[p]).
-\end{align*}
-The sets $B_1,\dots,B_p$ are pairwise disjoint, each has radius at most $r\le s$ around $L(i_\alpha)$ in $H^{\mathrm{simp}}[B_\alpha]$, and for $\alpha<\beta$ the predecessor of $R(j_{\alpha,\beta})\in B_\alpha$ on $P_{i_\beta,j_{\alpha,\beta}}$ lies in $B_\beta$. Thus $K_p$ is a depth-$s$ minor of $H^{\mathrm{simp}}$ for every $p\ge 1$, contradicting nowhere denseness of $\cD$.
+\end{aligned}
+\end{equation}
+The sets $B_1,\dots,B_p$ in~\eqref{eq:branch-sets} are pairwise disjoint, each has radius at most $r\le s$ around $L(i_\alpha)$ in $H^{\mathrm{simp}}[B_\alpha]$, and for $\alpha<\beta$ the predecessor of $R(j_{\alpha,\beta})\in B_\alpha$ on $P_{i_\beta,j_{\alpha,\beta}}$ lies in $B_\beta$. Thus $K_p$ is a depth-$s$ minor of $H^{\mathrm{simp}}$ for every $p\ge 1$, contradicting nowhere denseness of $\cD$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
@@ -581,7 +613,7 @@ Implications $(3)\Rightarrow(5)$ and $(4)\Rightarrow(5)$ are immediate, and $(5)
 
 For $(5)\Rightarrow(1)$, assume $\cC\subseteq\sT(\cD)$ with $\cD$ nowhere dense. Theorem~\ref{thm:mnep-refute} and the MNEP witnesses above show that $\cC$ is semi-ladder-free and irreflexive-clique-free. Moreover, $\cD$ is a $1$-color non-copying FO-transduction of the nowhere dense simple class $\cD^{\mathrm{simp}}$ (marking looped vertices $P$ via $E(x,y)\vee(x=y\wedge P(x))$), $\cD^{\mathrm{simp}}$ is monadically dependent~\cite{AA14}, and FO-transductions compose, so $\cC$ is monadically dependent.
 
-For $(2)\Rightarrow(1)$, the same quantifier-free witnesses give semi-ladder-freeness and irreflexive-clique-freeness. By~\cite[Corollary~7.3]{MS26}, any semi-ladder-free class that is not monadically dependent $\ep$-transduces all reflexive graphs (in particular all $\overline{M}_n^{\mathrm{refl}}$), pulling back $E(x_1,y_2)$ to an $\ep$-MNEP formula on $\cC$ as in the first paragraph of Theorem~\ref{thm:mnep-refute}, contradicting~(2).
+For $(2)\Rightarrow(1)$, the same quantifier-free witnesses give semi-ladder-freeness and irreflexive-clique-freeness. By M\"ahlmann and Siebertz~\cite[Corollary~7.3]{MS26}, any semi-ladder-free class that is not monadically dependent $\ep$-transduces all reflexive graphs (in particular all $\overline{M}_n^{\mathrm{refl}}$), pulling back $E(x_1,y_2)$ to an $\ep$-MNEP formula on $\cC$ as in the first paragraph of Theorem~\ref{thm:mnep-refute}, contradicting~(2).
 
 For $(1)\Rightarrow(3)$ and $(1)\Rightarrow(4)$ simultaneously (together with the concluding statement), assume~(1) with parameters $t_0,c_0\ge 1$, and fix $d,k^*,T$ and the $4$-sort simple host $H_{\mathrm{simp}}(G)$ of Definition~\ref{def:host}. By Theorem~\ref{thm:nowhere-dense}, $\cH_{\mathrm{simp}}:=\{H_{\mathrm{simp}}(G):G\in\cC\}$ and $\cH_{\mathrm{simp}}^{\mathrm{refl}}:=\{(H_{\mathrm{simp}}(G))^{\mathrm{refl}}:G\in\cC\}$ are nowhere dense classes of irreflexive and reflexive graphs, respectively.
 
@@ -596,13 +628,15 @@ setting $P_{0,a}:=\{(\mathrm{vtx},v):v\in V_a\}$ and $C_a:=\{(\mathrm{set},X):X\
   E_\downarrow(x,y) &:\equiv \bigvee_{1\le a<b\le d}\bigl(C_b(x)\wedge C_a(y)\wedge E_H(x,y)\bigr),
 \end{align*}
 define the fixed non-copying, symmetric $\ep$-interpretation $(\nu,\eta)$ without equality or negation by setting $\nu(x):\equiv P_0(x)$ and $\eta(u,w):\equiv\varphi_{\mathrm{rec}}^+(u,w)\vee\varphi_{\mathrm{rec}}^+(w,u)$, where $\varphi_{\mathrm{rec}}^+(u,w)$ is the disjunction of
-\begin{align*}
+\begin{equation}\label{eq:rec-disjuncts}
+\begin{aligned}
   \varphi_{0a}(u,w) &:\equiv \bigvee_{1\le a\neq b\le 2T-1}\bigl(P_{0,a}(u)\wedge P_{0,b}(w)\wedge E_H(u,w)\bigr), \\
   \varphi_{0b}(u,w) &:\equiv \exists z\,\bigl(P_0(u)\wedge P_{\mathrm{loop}}(z)\wedge P_0(w)\wedge E_H(u,z)\wedge E_H(z,w)\bigr), \\
   \varphi_m(u,w) &:\equiv \exists x_{\mathrm{top}}\,\exists x_1\dots\exists x_m\,\Bigl(P_0(u)\wedge P_{\mathrm{top}}(x_{\mathrm{top}})\wedge P_S(x_1)\wedge P_S(x_m)\wedge P_0(w) \\
   &\qquad \wedge E_H(u,x_{\mathrm{top}})\wedge E_H(x_{\mathrm{top}},x_1)\wedge\bigwedge_{k=1}^{m-1}E_\downarrow(x_k,x_{k+1})\wedge E_H(x_m,w)\Bigr)
-\end{align*}
-for $1\le m\le d$. Every $E_H$-atom in $\varphi_{\mathrm{rec}}^+$ is guarded by disjoint predicates of $\Sigma$, so self-loops never fire and $\eta$ evaluates identically on $H_{\mathrm{simp}}(G)^+$ and $((H_{\mathrm{simp}}(G))^{\mathrm{refl}})^+$.
+\end{aligned}
+\end{equation}
+for $1\le m\le d$. Every $E_H$-atom in~\eqref{eq:rec-disjuncts} is guarded by disjoint predicates of $\Sigma$, so self-loops never fire and $\eta$ evaluates identically on $H_{\mathrm{simp}}(G)^+$ and $((H_{\mathrm{simp}}(G))^{\mathrm{refl}})^+$.
 
 \emph{Soundness.} Disjunct $\varphi_{0a}$ yields $\{u,w\}\in E_{\mathrm{res}}^{\mathrm{offdiag}}(G)$, whence $E_G(u,w)$ holds by symmetry of $E_G$. Disjunct $\varphi_{0b}$ forces $u=v=w$ with $(v,v)\in E_{\mathrm{res}}(G)\subseteq E_G$, because each $(\mathrm{loop},v)\in P_{\mathrm{loop}}$ has unique non-self neighbor $(\mathrm{vtx},v)$. Finally, disjunct $\varphi_m$ yields $x_{\mathrm{top}}=(\mathrm{top},X_1)$ with $X_1\subseteq N_G(u)$, $x_1=(\mathrm{set},X_1)$, $H_{\mathrm{cov}}$-comparable pairs $(X_k,X_{k+1})$ with $h(X_k)>h(X_{k+1})$ (forcing $X_{k+1}\subsetneq X_k$), and $w\in X_m$; thus $w\in X_m\subsetneq\dots\subsetneq X_1\subseteq N_G(u)$, so $E_G(u,w)$ holds.
 
@@ -643,12 +677,12 @@ G.~Fabia\'nski, M.~Pilipczuk, S.~Siebertz, and S.~Toru\'nczyk,
 \emph{Progressive algorithms for domination and independence},
 in 36th International Symposium on Theoretical Aspects of Computer Science (STACS 2019),
 LIPIcs \textbf{126}, Schloss Dagstuhl, 2019, pp.~27:1--27:16,
-doi:10.4230/LIPIcs.STACS.2019.27.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2019.27}{doi:10.4230/LIPIcs.STACS.2019.27}.
 
 \bibitem{MS26}
 N.~M\"ahlmann and S.~Siebertz,
 \emph{Existential positive transductions of sparse graphs},
-arXiv:2601.15890 (2026).
+\href{https://arxiv.org/abs/2601.15890}{arXiv:2601.15890} (2026).
 
 \bibitem{NOdM12}
 J.~Ne\v{s}et\v{r}il and P.~Ossona de Mendez,
@@ -670,7 +704,7 @@ LIPIcs \textbf{187}, Schloss Dagstuhl, 2021, pp.~2:1--2:7.
 \bibitem{Pil25}
 M.~Pilipczuk,
 \emph{Graph classes through the lens of logic},
-arXiv:2501.04166 (2025).
+\href{https://arxiv.org/abs/2501.04166}{arXiv:2501.04166} (2025).
 
 \bibitem{Ram30}
 F.~P. Ramsey,
